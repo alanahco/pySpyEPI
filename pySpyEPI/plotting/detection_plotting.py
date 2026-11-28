@@ -492,7 +492,8 @@ def detection_plot(data_df, x_str, barrel_df, stats_df, peaks, properties,
                    xlab=None, n_type='p', n_unit='$cm^{-3}$', lon_lim=None,
                    time_str='time', lon_str='lon', lt_hr_str='lt_hr',
                    mlat_str='mlat', lt_str='lt', lat_str='lat', shade_epi=True,
-                   shade_col="#A7A6BA", shade_alpha=0.2, sat_name=None, fs=13):
+                   shade_col="#A7A6BA", shade_alpha=0.2, sat_name=None, fs=13,
+                   figsize=None):
     """Create figure showing detection parameters.
 
     Parameters
@@ -554,6 +555,9 @@ def detection_plot(data_df, x_str, barrel_df, stats_df, peaks, properties,
     fs : float
         fontsize
         default 13
+    figsize : array-like
+        figure size for plt.figure
+        default None, (12, 12) used
 
     Returns
     -------
@@ -564,7 +568,10 @@ def detection_plot(data_df, x_str, barrel_df, stats_df, peaks, properties,
     """
 
     # establish figure
-    fig = plt.figure(figsize=(12, 12))
+    if figsize is None:
+        fig = plt.figure(figsize=(12, 12))
+    else:
+        fig = plt.figure(figsize=figsize)
     ax_list = []
     gs = gridspec.GridSpec(nrows=4, ncols=2, wspace=0.1, hspace=0.4,
                            width_ratios=[1, 0.05])
@@ -595,7 +602,7 @@ def detection_plot(data_df, x_str, barrel_df, stats_df, peaks, properties,
             zorder=1)
 
     plotL1.adjust_axes_time(
-        xval, ax, xval, xlab=xlab, ylab='$dN_{WDR}$',
+        xval, ax, xval, xlab=None, ylab='$dN_{WDR}$',
         time_bool=time_bool, leg=False, fs=fs, x_on=True, sci_y=False,
         minor_ticks=True, xgrid=True, maj_num=11)
 
@@ -616,7 +623,7 @@ def detection_plot(data_df, x_str, barrel_df, stats_df, peaks, properties,
             linestyle='-.')
 
     plotL1.adjust_axes_time(
-        xval, ax, xval, xlab=xlab, ylab=f'Density {n_unit}',
+        xval, ax, xval, xlab=None, ylab=f'Density {n_unit}',
         time_bool=time_bool, leg=False, fs=fs, x_on=True, sci_y=True,
         minor_ticks=True, xgrid=True)
 

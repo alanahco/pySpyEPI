@@ -157,10 +157,11 @@ def plot_maglat_panel(data_df, ax=None, cax=None, fs=15,
     ax.set_ylabel("Geographic Longitude", fontsize=fs)
 
     # format longitude labels
-    if abs(min(y)) - abs(max(y)) < 4:
+    if abs(abs(min(y)) - abs(max(y))) < 4:
         dec = 1
     else:
         dec = 0
+
     format_longitude_labels(ax, xy='y', dec=dec)
     ax.tick_params(axis='y', labelsize=fs)
     ax.set_xlim([data_df[time_str].iloc[0], data_df[time_str].iloc[-1]])
