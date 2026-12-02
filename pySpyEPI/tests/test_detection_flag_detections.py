@@ -22,6 +22,7 @@ class TestDetectionFlags(unittest.TestCase):
         self.mlat_54 = np.array([-41, -36, -30, -10, 10, 30, 36, 41])
 
     def tearDown(self):
+        """Tear down self tests."""
         del self.mlat_50, self.mlat_51, self.mlat_52, self.mlat_53
         del self.mlat_54
         return
@@ -224,13 +225,3 @@ class TestDetectionFlags(unittest.TestCase):
 
         result = np.all(o1 == fdet.mlat_flag(i1, i2))
         self.assertTrue(result)
-
-
-
-
-
-
-
-
-
-

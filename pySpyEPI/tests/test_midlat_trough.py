@@ -1,5 +1,4 @@
-"""Test for functions in 'detection.midlat_trough.py'
-"""
+"""Test for functions in detection.midlat_trough.py"""
 
 import numpy as np
 import unittest
@@ -10,10 +9,11 @@ class TestZeroCrossings(unittest.TestCase):
     """Tests test_candidates."""
 
     def setUp(self):
-        """ Set up the test runs."""
+        """Set up the test runs."""
         pass
 
     def tearDown(self):
+        """Tear Down self."""
         pass
 
     def test_zero_cross(self):

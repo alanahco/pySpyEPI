@@ -7,7 +7,6 @@
 
 import numpy as np
 import unittest
-
 from pySpyEPI.barrel import barrel_roll as br
 
 

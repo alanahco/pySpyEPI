@@ -1,9 +1,7 @@
-"""Test for functions in 'detection.test_candidates.py'
-"""
+"""Test for functions in detection.test_candidates.py"""
 
 import numpy as np
 import unittest
-
 from pySpyEPI.detection import test_candidates as tcan
 
 
@@ -15,6 +13,7 @@ class TestTestCandidates(unittest.TestCase):
         pass
 
     def tearDown(self):
+        """Tear down self."""
         pass
 
     def test_no_doubbubs_present(self):

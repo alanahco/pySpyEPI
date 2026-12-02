@@ -11,10 +11,11 @@ class TestBarrelUtils(unittest.TestCase):
     """Tests for barrel_utils."""
 
     def setUp(self):
-        """ Set up the test runs."""
+        """Set up the test runs."""
         pass
 
     def tearDown(self):
+        """Tear Down Self."""
         pass
 
     def test_find_all_gaps_present(self):
