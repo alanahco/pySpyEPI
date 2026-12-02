@@ -1,4 +1,5 @@
-"""Detection building functions
+"""Detection building functions.
+
 created 24 February 2026
 alanahco
 

@@ -1,4 +1,5 @@
 """Quick Detection with standard parameters.
+
 alanahco
 Created 14 April 2026
 

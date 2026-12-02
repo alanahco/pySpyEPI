@@ -1,4 +1,5 @@
-"""Utility functions for plotting swarm
+"""Utility functions for plotting swarm.
+
 Updated 20 February 2026
 alanahco
 
@@ -8,7 +9,6 @@ swarm_panel
 swarm_barrel
 """
 import numpy as np
-import math
 from pySpyEPI.plotting import plotL1
 from pySpyEPI.plotting. barrel_plot import barrel_ax
 from pySpyEPI.plotting.detection_plotting import flag_markers
@@ -20,6 +20,7 @@ def swarm_panel(ax, data_df, y_strs, t_str='time', cols=None, ylab='y data',
                 x_on=True, time_bool=True, sci_y=True, x_ax_str='time',
                 xlab='Universal Time', fs=14):
     """Plot a single panel of swarm data.
+
     Parameters
     ----------
     ax : axis handle
@@ -119,8 +120,8 @@ def swarm_panel(ax, data_df, y_strs, t_str='time', cols=None, ylab='y data',
     # -------------------------------------------------------------------------
 
     # Set lanbel locations ----------------------------------------------------
-    x_lick = len(t_data) - 1
-    xtick_loc = [math.ceil(x_lick * i / 10) for i in range(11)]
+    # x_lick = len(t_data) - 1
+    # xtick_loc = [math.ceil(x_lick * i / 10) for i in range(11)]
 
     leg_alphas = []
     # Iterate through y strings and plot --------------------------------------

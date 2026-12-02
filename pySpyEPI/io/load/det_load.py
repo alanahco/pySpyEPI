@@ -1,4 +1,5 @@
 """Load detection files.
+
 Updated 14 March 2026
 alanahco
 
@@ -427,6 +428,9 @@ def omni_bubble(bub_df, omni_df):
 
 def pass_maxmin(bub, param='mlat', min_max='max', absolute=True):
     """Keep only pass max or min based on param.
+
+    Parameters
+    ----------
     bub : DataFrame
         bubble info with mlat as a column. Any det_load with mlat as a param
     param : str

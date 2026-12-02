@@ -1,4 +1,5 @@
-"""GOLD loading and file creation
+"""GOLD loading and file creation.
+
 Adapted from code created by Maria Smirnova
 Created 19 February 2026
 alanahco
@@ -22,7 +23,7 @@ from pySpyEPI.utils.sats import gold_utils as go_ut
 
 
 def GOLD_barrel(st, output_data_folder, lon_range=None, closest=False):
-    """ create a barrel rolled file for desired swarm/ GOLD conjunction
+    """Create a barrel rolled file for desired swarm/ GOLD conjunction.
 
     Parameters
     ----------
@@ -294,7 +295,7 @@ def GOLD_barrel(st, output_data_folder, lon_range=None, closest=False):
 
 def GOLD_no_barrel(st, output_data_folder, input_data_folder, lon_range=None,
                    closest=False):
-    """create a non-barrel file for desired swarm/ GOLD conjunction.
+    """Create a non-barrel file for desired swarm/ GOLD conjunction.
 
     Parameters
     ----------
@@ -462,7 +463,7 @@ def GOLD_no_barrel(st, output_data_folder, input_data_folder, lon_range=None,
 
 
 def open_GOLD_nc(st, fdir):
-    """ open and process GOLD nc files
+    """Open and process GOLD nc files.
 
     Parameters
     ----------
@@ -549,8 +550,8 @@ def open_GOLD_nc(st, fdir):
 
 
 def open_GOLD_barrel(st, fdir):
+    """Open GOLD files created by GOLD.GOLD_fxns.GOLD_barrel.
 
-    """ Open GOLD files created by GOLD.GOLD_fxns.GOLD_barrel
     Parameters
     ----------
     st : datetime
@@ -694,8 +695,8 @@ def open_GOLD_barrel(st, fdir):
 
 
 def open_GOLD_NObarrel(st, fdir):
+    """Open GOLD files created by GOLD.GOLD_fxns.GOLD_barrel.
 
-    """ Open GOLD files created by GOLD.GOLD_fxns.GOLD_barrel
     Parameters
     ----------
     st : datetime

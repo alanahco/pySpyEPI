@@ -1,4 +1,5 @@
 """Download Swarm Files.
+
 Updated 19 February 2026
 alanahco
 List Functions
@@ -25,58 +26,58 @@ def download_and_unzip(
         f_end='0602', T1='000000', T2='235959', num_days=0, pr=False):
     """Download Swarm daily File.
 
-        Parameters
-        ----------
-        ymd: datetime object
-            year month day of desired swarm file
-        satellite : str
-            satellite string 'A', 'B', or 'C'
-        out_dir : str
-            directory string for file output
-        bse_url : str
-            Base URL where data can be found before Level specification
-        level : str kwarg
-            This works for Level1b, not tested n Level2daily
-        baseline : str kwarg
-            desired baseline 'Latest_baselines' (defaut) or
-            'Entire_mission_data' (not tested)
-        instrument1 : str kwarg
-            desired insturment default is 'EFI'
-            for Electric Field Instrument
-        instrument2 : str kwarg
-            desired dataset from instrument1 default is 'LP'
-            for Langmuir Probe
-        f_end : str kwarg
-            For different data products there are different numbers at the end
-            The most common for EFIxLP is (Default) '0602_MDR_EFI_LP' where
-             0602 represents the file version
-             MDR_EFI_LP represents the Record Type
-        T1 : str kwarg
-            starting Time string format "HHMMSS"
-            Most files contain "000000" to start, but if the file is not the
-            whole day it will be something else
-            Check website if download fails
-        T2 : str kwarg
-            ending Time string format "HHMMSS"
-            Most files contain "235959" to end, but if the file is not the
-            whole day it will be something else
-            Check website if download fails
-        num_days : int kwarg
-            number of days from starting date to be downloaded after initial
-            file (default is 0)
-        pr : boolean
-            if True, already existing filenames will be printed
-            default False
-        Returns
-        -------
-            No returns, just file downloaded to out_dir
+    Parameters
+    ----------
+    ymd: datetime object
+        year month day of desired swarm file
+    satellite : str
+        satellite string 'A', 'B', or 'C'
+    out_dir : str
+        directory string for file output
+    bse_url : str
+        Base URL where data can be found before Level specification
+    level : str kwarg
+        This works for Level1b, not tested n Level2daily
+    baseline : str kwarg
+        desired baseline 'Latest_baselines' (defaut) or
+        'Entire_mission_data' (not tested)
+    instrument1 : str kwarg
+        desired insturment default is 'EFI'
+        for Electric Field Instrument
+    instrument2 : str kwarg
+        desired dataset from instrument1 default is 'LP'
+        for Langmuir Probe
+    f_end : str kwarg
+        For different data products there are different numbers at the end
+        The most common for EFIxLP is (Default) '0602_MDR_EFI_LP' where
+         0602 represents the file version
+         MDR_EFI_LP represents the Record Type
+    T1 : str kwarg
+        starting Time string format "HHMMSS"
+        Most files contain "000000" to start, but if the file is not the
+        whole day it will be something else
+        Check website if download fails
+    T2 : str kwarg
+        ending Time string format "HHMMSS"
+        Most files contain "235959" to end, but if the file is not the
+        whole day it will be something else
+        Check website if download fails
+    num_days : int kwarg
+        number of days from starting date to be downloaded after initial
+        file (default is 0)
+    pr : boolean
+        if True, already existing filenames will be printed
+        default False
+    Returns
+    -------
+        No returns, just file downloaded to out_dir
 
-        Notes
-        -----
-            Default is an EFI file
-            Options found at https://swarm-diss.eo.esa.int/#
-            File format found at
-                https://swarmhandbook.earth.esa.int/article/product
+    Notes
+    -----
+        Default is an EFI file
+        Options found at https://swarm-diss.eo.esa.int/#
+        File format found at
+            https://swarmhandbook.earth.esa.int/article/product
     """
     # Adjsut the name based on if it is level 1b or level 2daily
     if level == '1b':
@@ -163,55 +164,56 @@ def download_advanced_files(ymd, satellite, out_dir, s_url=None,
                             dataset='16Hz_TII_Cross-track_Dataset',
                             f_end='0401', T1='000000', T2='235959', num_days=0,
                             pr=False):
-    """ Download Swarm daily File
-        Parameters
-        ----------
-        ymd: datetime object
-            year month day of desired swarm file
-        satellite : str
-            satellite string 'A', 'B', or 'C'
-        out_dir : str
-            directory string for file output
-        s_url : str or NoneType
-            if None, s_url is set to advanced files
-            Base URL where data can be found before Level specification
-        data_type : str kwarg
-            default Plasma_Data
-            Probably will break for other data types
-        data_set : str kwarg
-            dataset type
-            defualt 16Hz_TII_Cross-track_Dataset
-            for TII velocity dataset
-        f_end : str kwarg
-            For different data products there are different numbers at the end
-            The most common for EFIxLP is (Default) '0602_MDR_EFI_LP' where
-             0602 represents the file version
-             MDR_EFI_LP represents the Record Type
-        T1 : str kwarg
-            starting Time string format "HHMMSS"
-            Most files contain "000000" to start, but if the file is not the
-            whole day it will be something else
-            Check website if download fails
-        T2 : str kwarg
-            ending Time string format "HHMMSS"
-            Most files contain "235959" to end, but if the file is not the
-            whole day it will be something else
-            Check website if download fails
-        num_days : int kwarg
-            number of days from starting date to be downloaded after initial
-            file (default is 0)
-        pr : boolean
-            if True, already existing filenames will be printed
-            default False
-        Returns
-        -------
-            No returns, just file downloaded to out_dir
-        Notes
-        -----
-            Default is an EFI file
-            Options found at https://swarm-diss.eo.esa.int/#
-            File format found at
-                https://swarmhandbook.earth.esa.int/article/product
+    """Download Swarm daily File.
+
+    Parameters
+    ----------
+    ymd: datetime object
+        year month day of desired swarm file
+    satellite : str
+        satellite string 'A', 'B', or 'C'
+    out_dir : str
+        directory string for file output
+    s_url : str or NoneType
+        if None, s_url is set to advanced files
+        Base URL where data can be found before Level specification
+    data_type : str kwarg
+        default Plasma_Data
+        Probably will break for other data types
+    data_set : str kwarg
+        dataset type
+        defualt 16Hz_TII_Cross-track_Dataset
+        for TII velocity dataset
+    f_end : str kwarg
+        For different data products there are different numbers at the end
+        The most common for EFIxLP is (Default) '0602_MDR_EFI_LP' where
+         0602 represents the file version
+         MDR_EFI_LP represents the Record Type
+    T1 : str kwarg
+        starting Time string format "HHMMSS"
+        Most files contain "000000" to start, but if the file is not the
+        whole day it will be something else
+        Check website if download fails
+    T2 : str kwarg
+        ending Time string format "HHMMSS"
+        Most files contain "235959" to end, but if the file is not the
+        whole day it will be something else
+        Check website if download fails
+    num_days : int kwarg
+        number of days from starting date to be downloaded after initial
+        file (default is 0)
+    pr : boolean
+        if True, already existing filenames will be printed
+        default False
+    Returns
+    -------
+        No returns, just file downloaded to out_dir
+    Notes
+    -----
+        Default is an EFI file
+        Options found at https://swarm-diss.eo.esa.int/#
+        File format found at
+            https://swarmhandbook.earth.esa.int/article/product
     """
     if s_url is None:
         url1 = "https://swarm-diss.eo.esa.int/"
@@ -288,30 +290,31 @@ def download_advanced_files(ymd, satellite, out_dir, s_url=None,
 def downloadVIRES(ymd, satellite, base_dir, collection, measurements,
                   f_end, num_days=0):
     """
-    Download data from Swarm VIRES
+    Download data from Swarm VIRES.
+
     Parameters
     ----------
     ymd: datetime object
-            year month day of desired swarm file
-        satellite : str
-            satellite string 'A', 'B', or 'C'
-        base_dir : str
-            directory string for file output
-        collection : str
-            VIRES collection
-            from viresclient import SwarmRequest
-            request = SwarmRequest()
-            request.available_collections()
-        measurements : list of strings
-            variables to download
-        f_end : str kwarg
-            ending of the filename such as .nc
-        num_days : int kwarg
-            number of days from starting date to be downloaded after initial
-            file (default is 0)
-        Returns
-        -------
-            No returns, just file downloaded to out_dir
+        year month day of desired swarm file
+    satellite : str
+        satellite string 'A', 'B', or 'C'
+    base_dir : str
+        directory string for file output
+    collection : str
+        VIRES collection
+        from viresclient import SwarmRequest
+        request = SwarmRequest()
+        request.available_collections()
+    measurements : list of strings
+        variables to download
+    f_end : str kwarg
+        ending of the filename such as .nc
+    num_days : int kwarg
+        number of days from starting date to be downloaded after initial
+        file (default is 0)
+    Returns
+    -------
+        No returns, just file downloaded to out_dir
     Notes
     ----
     For SW_OPER_MAG{satellite}_HR_1B,

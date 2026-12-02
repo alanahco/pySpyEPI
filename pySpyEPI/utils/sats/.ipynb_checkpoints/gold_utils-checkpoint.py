@@ -1,4 +1,5 @@
 """GOLD utilility functions.
+
 Created 19 February 2026
 alanahco
 
@@ -20,8 +21,9 @@ try:
 except ImportError:
     apexpy = None
 
+
 def time2lonRange():
-    """ return array of time to longitude range
+    """Return array of time to longitude range.
 
     Parameters
     ----------
@@ -62,7 +64,7 @@ def time2lonRange():
 
 
 def convert_to_mag(lat, lon, time):
-    """ Convert GOLD geographic to magnetic coordinates
+    """Convert GOLD geographic to magnetic coordinates.
 
     Parameters
     ----------
@@ -170,7 +172,7 @@ def get_longitude_filter(lon, file_time):
 
 
 def calc_delta(x0, y0, z0, x, y, z, phi, distance):
-    """ calculate delta (angle between barrel and next point)
+    """Calculate delta (angle between barrel and next point).
 
     Parameters
     ----------
@@ -230,7 +232,7 @@ def calc_delta(x0, y0, z0, x, y, z, phi, distance):
 
 
 def get_conj_ind(st, lon_range=None):
-    """Get the index of the closest conjunction between swarm and GOLD
+    """Get the index of the closest conjunction between swarm and GOLD.
 
     Parameters
     ----------
@@ -317,7 +319,8 @@ def get_conj_ind(st, lon_range=None):
 
 
 def time_update(swarm_time, gold_time):
-    """ Get file opening time from swarm time and gold time
+    """Get file opening time from swarm time and gold time.
+
     Parameters
     ----------
     swarm_time : datetime
@@ -358,7 +361,8 @@ def time_update(swarm_time, gold_time):
 
 
 def myround_ud(x, base=5, updown='nearest'):
-    """ Round array to the nearest base
+    """Round array to the nearest base.
+
     Parameters
     ----------
     x : array-like

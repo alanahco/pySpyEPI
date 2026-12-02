@@ -1,4 +1,5 @@
-"""Plotting functions for IRR data
+"""Plotting functions for IRR data.
+
 Updated : 23 February 2026
 alanahco
 
@@ -489,8 +490,8 @@ def ne_2barrel(IRR_data, satellite, barrel_df, peaks,
 
 def fft_ax(spec, time_axis, freq_axis, ax, cax, t1, fs=14,
            amp_lab=r'($cm^{-3}$)'):
-    """
-    Plot the dynamic spectrum as a heatmap in a single panel
+    """Plot the dynamic spectrum as a heatmap in a single panel.
+
     Parameters
     ----------
     spec : 2D array

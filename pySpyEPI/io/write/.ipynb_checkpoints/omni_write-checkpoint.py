@@ -1,4 +1,5 @@
 """Write solar wind files.
+
 Created : 14 March 2026
 alanahco
 List Functions
@@ -25,6 +26,9 @@ from pySpyEPI.io.load import det_load
 def sw_year_save(day_st, day_ed, file_dir, param='SYM_H', mval=-30, below=True,
                  param_lab='symh'):
     """Get yearly solar wind data and save based on solarwind_stats.swind_year.
+
+    Parameters
+    ----------
     day_st : datetime
         start of period
     day_ed : datetime
@@ -56,10 +60,13 @@ def sw_year_save(day_st, day_ed, file_dir, param='SYM_H', mval=-30, below=True,
 
 
 def sw_epi(date_array, sat, epi_dir, year_dir):
-    """Iterate through EPI files and save info such as how long after dip
+    """Iterate through EPI files and save Solar wind info.
+
+    Notes: includes how long after dip
     in AL or SYM H was the EPI. What was the min? How close was the time to the
     minimum
-    Also use swind_year data for this and include B field values where available
+    Also use swind_year data for this and include B field values where
+    available
     And HP30 if possible
     """
 
@@ -135,11 +142,11 @@ def sw_epi(date_array, sat, epi_dir, year_dir):
 
             # before
             if sb4 is not np.nan:
-                b4_iloc = np.where(sb4 == sym['time_start'])[0][0]
+                b4i = np.where(sb4 == sym['time_start'])[0][0]
                 sw_save.at[ei, 'time_sym_dip_b4'] = sb4
-                sw_save.at[ei, 'time_symh_min_b4'] = sym['time_min'].iloc[b4_iloc]
-                sw_save.at[ei, 'time_sym_rec_b4'] = sym['time_end'].iloc[b4_iloc]
-                sw_save.at[ei, 'symh_min_b4'] = sym['symh_min'].iloc[b4_iloc]
+                sw_save.at[ei, 'time_symh_min_b4'] = sym['time_min'].iloc[b4i]
+                sw_save.at[ei, 'time_sym_rec_b4'] = sym['time_end'].iloc[b4i]
+                sw_save.at[ei, 'symh_min_b4'] = sym['symh_min'].iloc[b4i]
             else:
                 sw_save.at[ei, 'time_sym_dip_b4'] = np.nan
                 sw_save.at[ei, 'time_symh_min_b4'] = np.nan
@@ -148,11 +155,11 @@ def sw_epi(date_array, sat, epi_dir, year_dir):
 
             # after
             if saf is not np.nan:
-                af_iloc = np.where(saf == sym['time_start'])[0][0]
+                afi = np.where(saf == sym['time_start'])[0][0]
                 sw_save.at[ei, 'time_sym_dip_af'] = saf
-                sw_save.at[ei, 'time_symh_min_af'] = sym['time_min'].iloc[af_iloc]
-                sw_save.at[ei, 'time_sym_rec_af'] = sym['time_end'].iloc[af_iloc]
-                sw_save.at[ei, 'symh_min_af'] = sym['symh_min'].iloc[af_iloc]
+                sw_save.at[ei, 'time_symh_min_af'] = sym['time_min'].iloc[afi]
+                sw_save.at[ei, 'time_sym_rec_af'] = sym['time_end'].iloc[afi]
+                sw_save.at[ei, 'symh_min_af'] = sym['symh_min'].iloc[afi]
             else:
                 sw_save.at[ei, 'time_sym_dip_af'] = np.nan
                 sw_save.at[ei, 'time_symh_min_af'] = np.nan
@@ -165,11 +172,11 @@ def sw_epi(date_array, sat, epi_dir, year_dir):
 
             # before
             if alb4 is not np.nan:
-                b4_iloc = np.where(alb4 == al_ind['time_start'])[0][0]
+                b4i = np.where(alb4 == al_ind['time_start'])[0][0]
                 sw_save.at[ei, 'time_al_dip_b4'] = alb4
-                sw_save.at[ei, 'time_al_min_b4'] = al_ind['time_min'].iloc[b4_iloc]
-                sw_save.at[ei, 'time_al_rec_b4'] = al_ind['time_end'].iloc[b4_iloc]
-                sw_save.at[ei, 'al_min_b4'] = al_ind['al_index_min'].iloc[b4_iloc]
+                sw_save.at[ei, 'time_al_min_b4'] = al_ind['time_min'].iloc[b4i]
+                sw_save.at[ei, 'time_al_rec_b4'] = al_ind['time_end'].iloc[b4i]
+                sw_save.at[ei, 'al_min_b4'] = al_ind['al_index_min'].iloc[b4i]
             else:
                 sw_save.at[ei, 'time_al_dip_b4'] = np.nan
                 sw_save.at[ei, 'time_al_min_b4'] = np.nan
@@ -178,11 +185,11 @@ def sw_epi(date_array, sat, epi_dir, year_dir):
 
             # after
             if alaf is not np.nan:
-                af_iloc = np.where(alaf == al_ind['time_start'])[0][0]
+                afi = np.where(alaf == al_ind['time_start'])[0][0]
                 sw_save.at[ei, 'time_al_dip_af'] = alaf
-                sw_save.at[ei, 'time_al_min_af'] = al_ind['time_min'].iloc[af_iloc]
-                sw_save.at[ei, 'time_al_rec_af'] = al_ind['time_end'].iloc[af_iloc]
-                sw_save.at[ei, 'al_min_af'] = al_ind['al_index_min'].iloc[af_iloc]
+                sw_save.at[ei, 'time_al_min_af'] = al_ind['time_min'].iloc[afi]
+                sw_save.at[ei, 'time_al_rec_af'] = al_ind['time_end'].iloc[afi]
+                sw_save.at[ei, 'al_min_af'] = al_ind['al_index_min'].iloc[afi]
             else:
                 sw_save.at[ei, 'time_al_dip_af'] = np.nan
                 sw_save.at[ei, 'time_al_min_af'] = np.nan

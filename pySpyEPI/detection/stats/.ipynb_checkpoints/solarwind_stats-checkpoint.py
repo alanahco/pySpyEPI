@@ -1,4 +1,5 @@
 """Save Solar Wind stats for each day.
+
 Updated on 27 February 2026
 alanahco
 
@@ -18,7 +19,6 @@ def swind_year(day_st, day_ed, param='SYM_H', mval=-30, below=True,
 
     Parameters
     ----------
-
     day_st : datetime
         start of period
     day_ed : datetime

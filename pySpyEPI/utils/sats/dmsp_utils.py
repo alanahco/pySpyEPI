@@ -1,4 +1,5 @@
 """DMSP data utility functions.
+
 Updated 21 February 2026
 created by grkwon
 updated by alanahco
@@ -18,7 +19,7 @@ from pySpyEPI.utils import coords
 
 
 def rem_flags(target_data, flag_data):
-    """Processes data to replace flagged values with NaN.
+    """Process data to replace flagged values with NaN.
 
     Parameters
     ----------
@@ -56,7 +57,7 @@ def rem_flags(target_data, flag_data):
 
 
 def find_intervals(mlat, val=50):
-    """Locates data within a certain latitude range.
+    """Locate data within a certain latitude range.
 
     Parameters
     ----------
@@ -106,7 +107,7 @@ def find_intervals(mlat, val=50):
 
 def rot_sat2field(time, gdlat, glon, gdalt, alongV, crossV, vertV, alongB,
                   crossB, vertB):
-    """Locates data within a certain latitude range.
+    """Locate data within a certain latitude range.
 
     Parameters
     -----------
@@ -151,7 +152,7 @@ def rot_sat2field(time, gdlat, glon, gdalt, alongV, crossV, vertV, alongB,
 
 
 def join_magvel(df):
-    """Joins velocity data and magnetic field data (slightly different times).
+    """Join velocity data and magnetic field data (slightly different times).
 
     Parameters
     ----------

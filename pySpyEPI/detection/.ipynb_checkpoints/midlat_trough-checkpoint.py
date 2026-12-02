@@ -1,4 +1,5 @@
-"""Detect Midlatitude Trough
+"""Detect Midlatitude Trough.
+
 Adapted from Liu and Xiong et al 2020
 Updated 21 February 2026
 
@@ -14,6 +15,7 @@ from pySpyEPI.utils.calc import moving_average_same_length
 
 def zero_crossings(arr, lat):
     """Find indices where the array crosses zero (sign change).
+
     Parameters
     ----------
     arr : array-like
@@ -155,7 +157,7 @@ def find_trough_lat(data, equator_bound=35, auroral_bound=75, set_lat=55,
             z2_index = z_second.index
 
             # iterate through the crossings assuming there is more than 1
-            if len(zero_cross_df["mlats"] > 1):
+            if len(zero_cross_df["mlats"]) > 1:
                 for r in range(len(z_first)):
                     # get index of first crossing
                     z_f = z_first.index[r]

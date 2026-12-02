@@ -1,4 +1,5 @@
 """Coordinate Transformations.
+
 Created 19 February 2026
 alanahco
 
@@ -50,7 +51,7 @@ def longitude_to_local_time(longitude, utc_time):
 
 
 def compute_qd_coords(lat, lon, rad_km, time):
-    """ compute magnetic coordinates from geographic
+    """Compute magnetic coordinates from geographic.
 
     Parameters
     ----------
@@ -160,7 +161,7 @@ def compute_magnetic_coords(lats, lons, rad_km, time):
 
 
 def NEC_2_MFA(B_NEC):
-    """ converts magnetic field in NEC coordinates to MFA coordinates
+    """Convert magnetic field in NEC coordinates to MFA coordinates.
 
     Parameters
     ----------
@@ -203,8 +204,8 @@ def NEC_2_MFA(B_NEC):
 
 
 def track_to_nec_rotation(VN, VE, VC, C_is_up=True):
-    """ Calculate rotation matrix to go from
-    satellite track coordinate system to NEC
+    """Calculate rotation matrix from sat track to NEC.
+
     Parameters
     ----------
     VN : array-like
@@ -257,10 +258,8 @@ def track_to_nec_rotation(VN, VE, VC, C_is_up=True):
 
 
 def coordinate_transform(V_along, V_cross, V_radial, R):
-    """ Transform Vector in coordinates from 1 system to
-    another (satellite to NEC or NEC to MFA)
-    Vector can be velocity, magnetic field,
-    electric field etc.
+    """Transform Vector in coordinates from 1 system to another.
+
     Parameters
     ----------
     V_along : array-like
@@ -275,6 +274,11 @@ def coordinate_transform(V_along, V_cross, V_radial, R):
     -------
     VNEC : array-like
         3D array of NEC component Velocity
+    Notes
+    -----
+    (satellite to NEC or NEC to MFA)
+    Vector can be velocity, magnetic field,
+    electric field etc.
     """
     # Stack V track vectors
     Vtrack = np.stack([V_along, V_cross, V_radial], axis=1)  # shape = (N,3)
@@ -286,7 +290,8 @@ def coordinate_transform(V_along, V_cross, V_radial, R):
 
 
 def sat2nec_errors(sigma_Vixh, sigma_Vixv, sigma_Viy, sigma_Viz, R):
-    """ Transform the errors from satellite track to NEC
+    """Transform the errors from satellite track to NEC.
+
     Parameters
     ----------
     sigma_Vixh : array-like
@@ -326,6 +331,7 @@ def sat2nec_errors(sigma_Vixh, sigma_Vixv, sigma_Viy, sigma_Viz, R):
 
 def nec2mfa_errors(sigma_N, sigma_E, sigma_C, R):
     """Transform the errors from satellite track to NEC.
+
     Parameters
     ----------
     sigma_Vixh : array-like
@@ -397,8 +403,7 @@ def compute_declination_inclination(B_N, B_E, B_C):
 
 
 def NEC_2_MFA_Rotation(B_NEC):
-    """
-    Transform magnetic field vectors from NEC to MFA coordinates.
+    """Transform magnetic field vectors from NEC to MFA coordinates.
 
     Parameters
     ----------
@@ -438,7 +443,7 @@ def NEC_2_MFA_Rotation(B_NEC):
 
 
 def ecef2ned(time, lat, lon, alt):
-    """Compute NED positions from ECEF
+    """Compute NED positions from ECEF.
 
     Parameters
     ----------
@@ -509,7 +514,7 @@ def geodetic_to_ecef(lat, lon, alt):
 
 
 def ecef_to_ned_matrix(lat, lon):
-    """Rotation matrix from ECEF to NED coordinates.
+    """Create rotation matrix from ECEF to NED coordinates.
 
     Parameters
     ----------

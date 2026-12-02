@@ -1,4 +1,5 @@
 """Functions to aid swarm  loading.
+
 Created 19 February 2026
 alanahco
 
@@ -31,7 +32,8 @@ def load_cdf_data(file_path, variable_names):
 
 # CHange below function to have a radius input
 def extract_common_coords(cdf_file, satellite):
-    """ Extract data from cdf_file
+    """Extract data from cdf_file.
+
     Parameters
     ----------
     cdf_file : dictionary
@@ -59,7 +61,8 @@ def extract_common_coords(cdf_file, satellite):
 
 
 def create_ne_flag(data, Np='ne', min_np=0):
-    """ Create a new ne flag
+    """Create a new ne flag.
+
     Parameters
     ----------
     data : dataframe
@@ -102,8 +105,7 @@ def create_ne_flag(data, Np='ne', min_np=0):
 
 
 def Te_calibrate_2021(EFI_data, Satellite):
-    """Calibrate the electron temperature based on calibration
-        from Lomizde et al 2021.
+    """Calibrate electron temperature (Lomizde et al 2021).
 
     Parameters
     ----------
@@ -190,8 +192,8 @@ def Te_calibrate_2021(EFI_data, Satellite):
 
 
 def process_Te(EFI_data, satellite, lp_s=30, freq=2, mlat_cut=55, jump=500):
-    """ process EFI electron temperature by calibrating the Te, removing the
-        bad flags, removing the outliers, and then median filtering
+    """Process EFI electron temperature.
+
     Parameters
     ----------
     EFI_data : pandas DataFrame
@@ -230,6 +232,8 @@ def process_Te(EFI_data, satellite, lp_s=30, freq=2, mlat_cut=55, jump=500):
         te difference between each point from median filtered te
     NOTES
     -----
+    process by calibrating the Te, removing the
+        bad flags, removing the outliers, and then median filtering
     Consider propagating the error through the rolling median
     Need to use mlat_cut because outliers need to be handled with limited
         segments
@@ -298,7 +302,7 @@ def process_Te(EFI_data, satellite, lp_s=30, freq=2, mlat_cut=55, jump=500):
 
         # flag te jumps -------------------------------------------------------
         te_jump = [0] * len(clean_te)
-        te_jv = np.array([np.nan]* len(clean_te))
+        te_jv = np.array([np.nan] * len(clean_te))
         for t in range(len(clean_te) - 1):
             t_og = clean_te.iloc[t]
             t_next = clean_te.iloc[t + 1]
@@ -323,7 +327,7 @@ def process_Te(EFI_data, satellite, lp_s=30, freq=2, mlat_cut=55, jump=500):
         # update full list
         te_meds_all[idx_all] = te_meds
 
-        te_jv_af = np.array([np.nan]* len(te_meds))
+        te_jv_af = np.array([np.nan] * len(te_meds))
         for t in range(len(clean_te) - 1):
             t_og = te_meds[t]
             t_next = te_meds[t + 1]
@@ -331,15 +335,13 @@ def process_Te(EFI_data, satellite, lp_s=30, freq=2, mlat_cut=55, jump=500):
 
         te_jump_af[idx_all] = te_jv_af
 
-
-
     return (te_meds_all, dte_adj_all, te_sweep_all, jump_all,
             te_jump_b4, te_jump_af)
 
 
 def process_Te_OLD(EFI_data, satellite, lp_s=30, freq=2):
-    """ process EFI electron temperature by calibrating the Te, removing the
-        bad flags, removing the outliers, and then median filtering
+    """Process EFI electron temperature.
+
     Parameters
     ----------
     EFI_data : pandas DataFrame

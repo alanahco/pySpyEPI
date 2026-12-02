@@ -1,4 +1,5 @@
 """Build Monthly files for EPI detection from Swarm.
+
 Created: 24 February 2026
 alanahco
 
@@ -281,7 +282,7 @@ def swarm_detect_daily(date_array, satellite, fdir, file_dir, fig_dir=None,
             lt = IRR_auroral['lt'].values
             lt = lt.astype('datetime64[us]')
             alt = IRR_auroral['altitude'].values
-            ne_flag = IRR_auroral['ne_flag'].values
+            # ne_flag = IRR_auroral['ne_flag'].values
             nflag_mask = IRR_auroral['ne_flag'] <= 2
 
             # Make sure that the majority of points are not Nans
@@ -405,7 +406,7 @@ def swarm_detect_daily(date_array, satellite, fdir, file_dir, fig_dir=None,
 
 def open_dayb4_check(IRR, fdir, satellite, mlat_thresh=70, IRR_only=False,
                      min_np=0):
-    """Open file of day before and incldue it in original dataframes
+    """Open file of day before and incldue it in original dataframes.
 
     Parameters
     ----------
@@ -534,6 +535,7 @@ def rewrite_files(stime, obs, file_dir, sat, daily=True):
 
 def efi_file_only(date_array, sat, fdir, epi_dir):
     """Create EFI detection files only.
+
     Parameters
     ----------
     date_array : array-like

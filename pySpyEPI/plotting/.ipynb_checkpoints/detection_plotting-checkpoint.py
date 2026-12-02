@@ -1,4 +1,5 @@
-"""Detection Plotting tools and plots
+"""Detection Plotting tools and plots.
+
 alanahco
 09 July 2026
 List Functions
@@ -19,7 +20,7 @@ from pySpyEPI.plotting import plotL1
 def flag_markers(ax, peaks, properties, stats_df, barrel_df,
                  col_pass='C1', col_fail='#32CD32', col_mlat_flag='#E8BCF0',
                  use_barrel=True, fail_gradient=True, light_range=None):
-    """Plot the flags in different styles
+    """Plot the flags in different styles.
 
     Parameters
     ----------
@@ -163,7 +164,6 @@ def algorithm_example(data_df, barrel_df, peaks, properties, stats_df, sat,
                       scale_n=True, exp_inc=True,
                       ex_scale=2, day_include=True, xlab='Time (s)',
                       wdr_ylim=None, n_unit='$cm^{-3}$', fs=15):
-
     """Plot an example of the algorithm for EPI detection.
 
     Parameters
