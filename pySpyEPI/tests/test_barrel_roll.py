@@ -31,7 +31,6 @@ class TestBarrelRollFuncs(unittest.TestCase):
         xvar = np.linspace(np.nanmin(self.in_arr), np.nanmax(self.in_arr),
                            self.in_arr.shape[0])
 
-
         self.outx, self.outy = br.simple_barrel(
             xvar, self.in_arr, 30, direction='forward')
 
