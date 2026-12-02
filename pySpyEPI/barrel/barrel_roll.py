@@ -1,4 +1,5 @@
-"""Barrel Rolling codes
+"""Barrel Rolling codes.
+
 Created 19 February 2026
 Updated 29 June 2026
 alanahco
@@ -132,8 +133,7 @@ def simple_barrel(x_sc, ne_sc, r_sc, direction='forward'):
 def full_barrel(x_sc, ne_sc, barrel_start, envelope=True, envelope_lower=0.06,
                 envelope_upper=0.02, small_large=False, num_barrels=10,
                 filter_barrel=True, svg_window=5, svg_poly=2):
-    """ Roll barrel over an array to get the forward and backward rollings
-    over 10 barrel radius sizes
+    """Roll barrel to get forward and backward rollings over X radii.
 
     Parameters
     ----------
@@ -355,6 +355,7 @@ def get_barrel_info(x_sec, ne, barrel_start=8, det_filt=5, width=3,
                     exp_inc=True, ex_scale=2, filter_barrel=True, svg_window=5,
                     svg_poly=2, x_type='time'):
     """Get Barrel dataframe, peaks, and properties.
+
     Parameters
     ----------
     x_sec: array-like
@@ -686,7 +687,8 @@ def just_barrel(IRR_data, barrel_start=8, det_filt=5, peak_width=3,
                 x_type='time', ne_str='ne', x_str='time', scale_n=True,
                 exp_inc=True, ex_scale=2, filter_barrel=True, svg_window=5,
                 svg_poly=2, nflag_mask=None):
-    """ Get the peaks, properties, and flags in one step
+    """Get the peaks, properties, and flags in one step.
+
     Parameters
     ----------
     IRR_data : DataFrame

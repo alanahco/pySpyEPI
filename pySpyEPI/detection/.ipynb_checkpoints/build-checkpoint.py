@@ -1,4 +1,5 @@
-"""Detection building functions
+"""Detection building functions.
+
 created 24 February 2026
 alanahco
 
@@ -23,7 +24,7 @@ def find_cand(
         utest_mask=None, min_height=10**4, min_perc=10, wdr50_set=0.995,
         wdr20_set=0.95, eia_state='unknown', pass_id=None, prom_height=5000,
         time_str='time', ne_str='ne', glat_str='lat', glon_str='lon',
-        mlat_str='mlat', mlon_str='mlon', alt_str='alt', lshell_str='lshell',
+        mlat_str='mlat', mlon_str=None, alt_str=None, lshell_str=None,
         lt_str='lt', nflag_mask=None):
     """Find EPI candidates.
 
@@ -143,6 +144,8 @@ def find_cand(
         lshell_st, lt_str : strings
         column names from data_df for time, density, geographic lat and lon,
         magnetic lat and lon, altitude, lshell, and lt_str
+        alt_str, mlon_str, and lshell_str can all be NoneTypes as they are
+        not requried for analysis.
     nflag_mask : array-like or NoneType
         density flags mask
         where True values are good data
@@ -205,12 +208,23 @@ def find_cand(
     lat2 = data_df_lat[glat_str].values
     lon2 = data_df_lat[glon_str].values
     mlat2 = data_df_lat[mlat_str].values
-    mlon2 = data_df_lat[mlon_str].values
     lt2 = data_df_lat[lt_str].values
     lt2 = lt2.astype('datetime64[us]')
-    lshell2 = data_df_lat[lshell_str].values
-    alt2 = data_df_lat[alt_str].values
     ne2 = data_df_lat[ne_str].values
+
+    # for parameters that are nice to have but not required, None is an option
+    if lshell_str is not None:
+        lshell2 = data_df_lat[lshell_str].values
+    else:
+        lshell2 = None
+    if mlon_str is not None:
+        mlon2 = data_df_lat[mlon_str].values
+    else:
+        mlon2 = None
+    if alt_str is not None:
+        alt2 = data_df_lat[alt_str].values
+    else:
+        alt2 = None
 
     if nflag_mask is not None:
         nflag_lat = nflag_mask[lat_mask]

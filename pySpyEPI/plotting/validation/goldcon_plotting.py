@@ -1,4 +1,5 @@
 """Plotting Conjunction figures for GOLD and arbitrary satellite.
+
 Created : 07 July 2026
 By Alanah Cardenas-O'Toole
 List Functions
@@ -17,15 +18,16 @@ import cartopy.crs as ccrs
 import cmocean
 import os
 from pathlib import Path
+import warnings
 
 
-def gold_conj_pans(map_ax, cbar_ax, line_ax, gdc, data_lim, center_time=None,
-                   edge1_mlat=None, edge2_mlat=None, cmap=None, vmin=None,
-                   vmax=None, mlat_lim=None, lon_lim=None, sat_time_str='time',
-                   sat_lon_str='lon', sat_lat_str='lat', sat_mlat_str='mlat',
-                   sat_n_str='ne', sat_name='Satellite', gold_line=True,
-                   fs=12):
-    """GOLD satellite conjunction map and line plot panels.
+def gold_conj_pans(
+        map_ax, cbar_ax, line_ax, gdc, data_lim, gold_input_dir,
+        center_time=None, edge1_mlat=None, edge2_mlat=None, cmap=None,
+        vmin=None, vmax=None, mlat_lim=None, lon_lim=None, sat_time_str='time',
+        sat_lon_str='lon', sat_lat_str='lat', sat_mlat_str='mlat',
+        sat_n_str='ne', sat_name='Satellite', gold_line=True, fs=12):
+    """Make GOLD satellite conjunction map and line plot panels.
 
     Parameters
     ----------
@@ -187,7 +189,7 @@ def gold_sat_plot(conjs, sat_data, gold_fold, center_time, edge1_mlat,
                   mlat_lim=None, lon_lim=None, sat_time_str='time',
                   sat_lon_str='lon', sat_lat_str='lat', sat_mlat_str='mlat',
                   sat_n_str='ne', sat_name='Satellite', fs=12):
-    """GOLD plus satellite conjunction 4 panel plot.
+    """Make GOLD plus satellite conjunction 4 panel plot.
 
     Parameters
     ----------
@@ -240,6 +242,10 @@ def gold_sat_plot(conjs, sat_data, gold_fold, center_time, edge1_mlat,
         st = dt.datetime(tc.year, tc.month, tc.day, tc.hour, tc.minute)
         gdc = gold_load.open_GOLD_NObarrel(st, fdir=gold_fold)
 
+        if not gdc:
+            warnings.warn(f'No GOLD data for {st}, skipping')
+            continue
+
         # limit satelltie data
         data_lim = sat_data.copy()
         data_lim = data_lim[(
@@ -273,12 +279,12 @@ def gold_sat_plot(conjs, sat_data, gold_fold, center_time, edge1_mlat,
 
 
 def gold_sat_dailies(sat_data, gold_fold, center_time, edge1_mlat, edge2_mlat,
-                     fig_dir, max_mindif=60, fig_all=True, cmap=None,
-                     vmin=None, vmax=None, mlat_lim=None, lon_lim=None,
-                     sat_time_str='time', sat_lon_str='lon', sat_lat_str='lat',
-                     sat_mlat_str='mlat', sat_n_str='ne',
+                     fig_dir, gold_input_dir, max_mindif=60, fig_all=True,
+                     cmap=None, vmin=None, vmax=None, mlat_lim=None,
+                     lon_lim=None, sat_time_str='time', sat_lon_str='lon',
+                     sat_lat_str='lat', sat_mlat_str='mlat', sat_n_str='ne',
                      sat_name='Satellite', fs=12):
-    """GOLD plus satellite conjunction daily plots.
+    """Make GOLD plus satellite conjunction daily plots.
 
     Parameters
     ----------
@@ -332,10 +338,10 @@ def gold_sat_dailies(sat_data, gold_fold, center_time, edge1_mlat, edge2_mlat,
                             stime.strftime('%m'), stime.strftime('%Y%m%d'))
 
     # create GOLD files
-    gold_load.GOLD_no_barrel(stime, gold_fold, lon_range=None,
+    gold_load.GOLD_no_barrel(stime, gold_fold, gold_input_dir, lon_range=None,
                              closest=False)
     etime = stime + dt.timedelta(days=1)
-    gold_load.GOLD_no_barrel(etime, gold_fold, lon_range=None,
+    gold_load.GOLD_no_barrel(etime, gold_fold, gold_input_dir, lon_range=None,
                              closest=False)
 
     # get conjunctions from sat_data

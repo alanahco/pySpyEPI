@@ -1,4 +1,5 @@
 """Plotting functions for barrel rolling.
+
 Updated : 23 February 2026
 alanahco
 
@@ -12,7 +13,8 @@ import numpy as np
 
 def barrel_ax(barrel_df, peaks, properties, ax, detrended=False, marker='o',
               mark_color="green", np_flag_str="ne_flag"):
-    """ plot barrel info
+    """Plot barrel info.
+
     Parameters
     ----------
     barrel_df : dataframe
@@ -77,7 +79,8 @@ def barrel_ax(barrel_df, peaks, properties, ax, detrended=False, marker='o',
 
 def barrel2_ax(barrel_up, barrel_lo, peaks, properties, ax, detrended=False,
                marker='o', mark_color="green", np_flag_str="ne_flag"):
-    """Plot barrel upper and lower envelope info
+    """Plot barrel upper and lower envelope info.
+
     Parameters
     ----------
     barrel_up : dataframe

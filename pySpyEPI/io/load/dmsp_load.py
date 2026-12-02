@@ -1,4 +1,5 @@
 """load DMSP data from cda and files from madrigal.
+
 Updated 21 February 2026
 alanahco
 
@@ -26,8 +27,10 @@ from pySpyEPI.utils.sats import dmsp_utils as ddu
 
 
 def cda_dmsp(st, ed, sat_num):
-    """Donwload and read DMSP data from cdaWeb
+    """Donwload and read DMSP data from cdaWeb.
+
     Pramaters:
+    ----------
     st : datetime
         time of desired data start
     ed : datetime

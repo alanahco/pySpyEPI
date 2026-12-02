@@ -1,4 +1,5 @@
-"""GOLD loading and file creation
+"""GOLD loading and file creation.
+
 Adapted from code created by Maria Smirnova
 Created 19 February 2026
 alanahco
@@ -17,11 +18,12 @@ import datetime as dt
 import pandas as pd
 import scipy
 import os
+import warnings
 from pySpyEPI.utils.sats import gold_utils as go_ut
 
 
 def GOLD_barrel(st, output_data_folder, lon_range=None, closest=False):
-    """ create a barrel rolled file for desired swarm/ GOLD conjunction
+    """Create a barrel rolled file for desired swarm/ GOLD conjunction.
 
     Parameters
     ----------
@@ -291,8 +293,9 @@ def GOLD_barrel(st, output_data_folder, lon_range=None, closest=False):
                      'depletion': baseline_subtracted_matrix}})
 
 
-def GOLD_no_barrel(st, output_data_folder, lon_range=None, closest=False):
-    """create a non-barrel file for desired swarm/ GOLD conjunction.
+def GOLD_no_barrel(st, output_data_folder, input_data_folder, lon_range=None,
+                   closest=False):
+    """Create a non-barrel file for desired swarm/ GOLD conjunction.
 
     Parameters
     ----------
@@ -323,10 +326,10 @@ def GOLD_no_barrel(st, output_data_folder, lon_range=None, closest=False):
     if st.hour < 12:
         # Get GOLD files for day before
         st_use = st - dt.timedelta(days=1)
-        dcA, dcB, timeA, timeB = open_GOLD_nc(st_use)
+        dcA, dcB, timeA, timeB = open_GOLD_nc(st_use, input_data_folder)
     else:
         # Get GOLD files for same day
-        dcA, dcB, timeA, timeB = open_GOLD_nc(st)
+        dcA, dcB, timeA, timeB = open_GOLD_nc(st, input_data_folder)
 
     # get index of conjunction
     min_ind, list_inds = go_ut.get_conj_ind(st, lon_range=lon_range)
@@ -334,7 +337,7 @@ def GOLD_no_barrel(st, output_data_folder, lon_range=None, closest=False):
     if closest:
         ind_use = [min_ind]
         if lon_range is None:
-            print('Warning: need to supply lon range!')
+            warnings.warn('Supply Longitude Range!')
     else:
         ind_use = list_inds
 
@@ -346,7 +349,8 @@ def GOLD_no_barrel(st, output_data_folder, lon_range=None, closest=False):
 
         # Check time to make sure that we are dealing with the same indices
         if len(dcA['time']) != 18:
-            print('Check dcA time length')
+            warnings.warn('Check dcA time length, skipping')
+            continue
 
         # get A and B times
         tA = dcA['time'][i]
@@ -459,7 +463,7 @@ def GOLD_no_barrel(st, output_data_folder, lon_range=None, closest=False):
 
 
 def open_GOLD_nc(st, fdir):
-    """ open and process GOLD nc files
+    """Open and process GOLD nc files.
 
     Parameters
     ----------
@@ -546,8 +550,8 @@ def open_GOLD_nc(st, fdir):
 
 
 def open_GOLD_barrel(st, fdir):
+    """Open GOLD files created by GOLD.GOLD_fxns.GOLD_barrel.
 
-    """ Open GOLD files created by GOLD.GOLD_fxns.GOLD_barrel
     Parameters
     ----------
     st : datetime
@@ -691,8 +695,8 @@ def open_GOLD_barrel(st, fdir):
 
 
 def open_GOLD_NObarrel(st, fdir):
+    """Open GOLD files created by GOLD.GOLD_fxns.GOLD_barrel.
 
-    """ Open GOLD files created by GOLD.GOLD_fxns.GOLD_barrel
     Parameters
     ----------
     st : datetime
