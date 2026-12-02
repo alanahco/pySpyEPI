@@ -1,9 +1,7 @@
-"""Test for functions in 'barrel.barrel_utils.py'
-"""
+"""Test for functions in barrel.barrel_utils.py."""
 
 import numpy as np
 import unittest
-
 from pySpyEPI.barrel import barrel_utils as bu
 
 
@@ -38,7 +36,6 @@ class TestBarrelUtils(unittest.TestCase):
 
         self.assertTrue(result)
 
-
     def test_find_nan_ranges_some(self):
         """Test find_nan_ranges when some are nan."""
         arr = np.array([3, 4, np.nan, np.nan, 9, 14, 16, np.nan, np.nan, 22])
@@ -47,7 +44,6 @@ class TestBarrelUtils(unittest.TestCase):
         result = np.all(out == np.array(bu.find_nan_ranges(arr)))
 
         self.assertTrue(result)
-
 
     def test_find_nan_ranges_none(self):
         """Test find_nan_ranges when none are nan."""

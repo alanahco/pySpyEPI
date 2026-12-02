@@ -1,9 +1,9 @@
-"""Test for functions in detection.midlat_trough.py"""
+"""Test for functions in detection.midlat_trough.py."""
 
 import numpy as np
 import unittest
-
 from pySpyEPI.detection import midlat_trough as mdt
+
 
 class TestZeroCrossings(unittest.TestCase):
     """Tests test_candidates."""

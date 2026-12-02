@@ -1,16 +1,15 @@
-"""Test for functions in 'detection.flag_detections.py'
-"""
+"""Test for functions in detection.flag_detections.py."""
 
 import numpy as np
 import unittest
-
 from pySpyEPI.detection import flag_detections as fdet
+
 
 class TestDetectionFlags(unittest.TestCase):
     """Tests for detection flags."""
 
     def setUp(self):
-        """ Set up the test runs."""
+        """Set up the test runs."""
         self.mlat_50 = np.array([-41, -10, 10, 41])
 
         self.mlat_51 = np.array([-41, -36, -30, -10, 10, 30, 36, 41])
@@ -69,7 +68,6 @@ class TestDetectionFlags(unittest.TestCase):
 
         self.assertTrue(result)
 
-
     def test_mlat_flag_low_none(self):
         """Test mlat flags when low lat has none."""
         # 10.0
@@ -90,7 +88,7 @@ class TestDetectionFlags(unittest.TestCase):
 
         self.assertTrue(result)
 
-         # 10.2
+        # 10.2
         mlat = self.mlat_52[abs(self.mlat_52) > 25]
         flag = np.array([1] * 4)
         o1 = np.array([10.2, 6, 6, 10.2])
@@ -99,7 +97,7 @@ class TestDetectionFlags(unittest.TestCase):
 
         self.assertTrue(result)
 
-          # 10.3
+        # 10.3
         mlat = self.mlat_53[abs(self.mlat_53) > 25]
         flag = np.array([1] * 4)
         o1 = np.array([10.3, 8.0, 8.0, 10.3])
@@ -129,7 +127,7 @@ class TestDetectionFlags(unittest.TestCase):
 
         # 15.1
         flag = np.array([1, 1, 1, 9, 9, 1, 1, 1])
-        o1 = np.array([15.1, 12.1, 9, 0, 0, 9, 12.1,15.1])
+        o1 = np.array([15.1, 12.1, 9, 0, 0, 9, 12.1, 15.1])
 
         result = np.all(o1 == fdet.mlat_flag(self.mlat_51, flag))
 

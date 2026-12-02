@@ -8,7 +8,6 @@
 import datetime as dt
 import numpy as np
 import unittest
-
 from pySpyEPI.utils import coords
 
 
@@ -93,6 +92,7 @@ class TestTimeFuncs(unittest.TestCase):
                     coords.longitude_to_local_time(lon_in, ut_in)
         return
 
+
 class TestLocFuncs(unittest.TestCase):
     """Tests for location-handling functions."""
 
@@ -117,7 +117,6 @@ class TestLocFuncs(unittest.TestCase):
         ----------
         mag_type : str
             ApexPy coordinate type string
-
         """
         # Define the expected outputs
         out_lat = {6378137.0: {'geo': self.lat, 'qd': -4.0133490562438965,
@@ -137,7 +136,6 @@ class TestLocFuncs(unittest.TestCase):
         self.assertAlmostEqual(self.out[0], out_lat[self.ref_alt][mag_type])
         self.assertAlmostEqual(self.out[1], out_lon[self.ref_alt][mag_type])
         return
-
 
     def test_earth_radius_list(self):
         """Test the default earth radius calculation with list inputs."""

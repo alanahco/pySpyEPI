@@ -7,7 +7,6 @@
 
 import numpy as np
 import unittest
-
 from pySpyEPI.utils import calc
 
 
@@ -57,7 +56,7 @@ class TestCalc(unittest.TestCase):
         """Test moving median routine."""
         self.out = calc.moving_median(self.in_arr, 3)
 
-        out = np.array([ 3., 6., 6., 7., 8., 29., 50.])
+        out = np.array([3., 6., 6., 7., 8., 29., 50.])
 
         # Test
         self.assertTrue(np.isfinite(self.out).all())
@@ -74,7 +73,3 @@ class TestCalc(unittest.TestCase):
         self.assertTrue(np.isnan(self.out).all())
         self.assertEqual(len(self.out), len(self.in_arr))
         return
-
-
-
-
