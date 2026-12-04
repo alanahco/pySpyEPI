@@ -5,8 +5,8 @@
 """Submodule for finding EPIs."""
 
 # Import the package modules and top-level classes
-from pySpyEPI.detection import build
-from pySpyEPI.detection import flag_detections
-from pySpyEPI.detection import midlat_trough
-from pySpyEPI.detection import quick_detect
-from pySpyEPI.detection import test_candidates
+from pySpyEPI.detection import build  # noqa F401
+from pySpyEPI.detection import flag_detections  # noqa F401
+from pySpyEPI.detection import midlat_trough  # noqa F401
+from pySpyEPI.detection import quick_detect  # noqa F401
+from pySpyEPI.detection import test_candidates  # noqa F401

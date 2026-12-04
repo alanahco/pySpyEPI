@@ -5,6 +5,6 @@
 """Submodule for finding EPIs."""
 
 # Import the package modules and top-level classes
-from pySpyEPI.utils.sats import dmsp_utils
-from pySpyEPI.utils.sats import gold_utils
-from pySpyEPI.utils.sats import swarm_utils
+from pySpyEPI.utils.sats import dmsp_utils  # noqa F401
+from pySpyEPI.utils.sats import gold_utils  # noqa F401
+from pySpyEPI.utils.sats import swarm_utils  # noqa F401

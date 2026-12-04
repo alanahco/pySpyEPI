@@ -5,5 +5,5 @@
 """Submodule for finding EPIs."""
 
 # Import the package modules and top-level classes
-from pySpyEPI.utils import calc
-from pySpyEPI.utils import coord
+from pySpyEPI.utils import calc  # noqa F401
+from pySpyEPI.utils import coord  # noqa F401

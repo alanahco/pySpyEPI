@@ -5,4 +5,4 @@
 """Submodule for finding EPIs."""
 
 # Import the package modules and top-level classes
-from pySpyEPI.validation import conjunctions
+from pySpyEPI.validation import conjunctions  # noqa F401

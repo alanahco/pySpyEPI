@@ -5,4 +5,4 @@
 """Submodule for finding EPIs."""
 
 # Import the package modules and top-level classes
-from pySpyEPI.plotting.validation import goldcon_plotting
+from pySpyEPI.plotting.validation import goldcon_plotting  # noqa F401

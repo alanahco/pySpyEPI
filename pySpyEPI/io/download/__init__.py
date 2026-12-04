@@ -5,4 +5,4 @@
 """Submodule for finding EPIs."""
 
 # Import the package modules and top-level classes
-from pySpyEPI.io.download import swarm_download
+from pySpyEPI.io.download import swarm_download  # noqa F401
