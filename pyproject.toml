@@ -41,26 +41,3 @@ dependencies = [
       "flake8",
       "flake8-docstrings"
   ]
-
-[tool.coverage.run]
-relative_files = true
-include = ["*/pySpyEPI/*",
-           "*/pySpyEPI/tests/*"]
-
-[tool.coverage.paths]
-paths = ["pySpyEPI/",
-         "*/lib/*/site-packages/pySpyEPI"]
-      
-[tool.coverage.report]
-omit = ["*/lib/*/site-packages/*.py",
-        "*/lib/*/site-packages/a*/*",
-        "*/lib/*/site-packages/c*/*",
-        "*/lib/*/site-packages/d*/*",
-        "*/lib/*/site-packages/g*/*",
-        "*/lib/*/site-packages/i*/*",
-        "*/lib/*/site-packages/m*/*",
-        "*/lib/*/site-packages/n*/*",
-        "*/lib/*/site-packages/p*/*",
-        "*/lib/*/site-packages/r*/*",
-        "*/lib/*/site-packages/s*/*",
-        "*/lib/*/site-packages/u*/*"]
