@@ -34,13 +34,14 @@ dependencies = [
   ]
   
 [project.optional-dependencies]
-  apex = ["apexpy"]
-  pyval = ["pyValEIA"]
-  test = [
-      "coverage[toml]",
-      "flake8",
-      "flake8-docstrings"
-  ]
+apex = ["apexpy"]
+pyval = ["pyValEIA"]
+test = [
+  "coverage[toml]",
+  "flake8",
+  "flake8-docstrings"
+]
+
 [tool.coverage.run]
 relative_files = true
 include = ["*/pySpyEPI/*",
