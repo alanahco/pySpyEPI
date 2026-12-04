@@ -4,7 +4,6 @@
 # ----------------------------------------------------------------------------
 """Package to find EPIs."""
 
-import logging
 
 try:
     from importlib import metadata
