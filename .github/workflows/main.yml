@@ -40,6 +40,10 @@ jobs:
       if: ${{ matrix.test_config != 'NEP29' && matrix.os != 'macos-latest' }}
       run: pip install .[test]
 
+    - name: Install standard dependencies MacOS
+      if: ${{ matrix.test_config != 'NEP29'}}
+      run: pip install .[test]
+
     - name: Install apexpy extras
       if: ${{ matrix.test_config == 'apexpy' }}
       run:  |
