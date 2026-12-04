@@ -13,13 +13,13 @@ except ImportError:
 
 
 # Import the package modules and top-level classes
-from pySpyEPI import barrel
-from pySpyEPI import io
-from pySpyEPI import detection
-from pySpyEPI import tests
-from pySpyEPI import utils
-from pySpyEPI import plotting
-from pySpyEPI import validation
+from pySpyEPI import barrel  # noqa F401
+from pySpyEPI import io  # noqa F401
+from pySpyEPI import detection  # noqa F401
+from pySpyEPI import tests  # noqa F401
+from pySpyEPI import utils  # noqa F401
+from pySpyEPI import plotting  # noqa F401
+from pySpyEPI import validation  # noqa F401
 
 # Define the global variables
 __version__ = metadata.version('pySpyEPI')
