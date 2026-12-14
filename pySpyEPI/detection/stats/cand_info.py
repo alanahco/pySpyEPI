@@ -2,12 +2,14 @@
 
 Created 19 February 2026
 alanahco
+
 List Functions
 --------------
 center_stats
 """
 import pandas as pd
 import numpy as np
+
 from pySpyEPI.detection.test_candidates import test_peaks
 from pySpyEPI.detection.flag_detections import mlat_flag
 

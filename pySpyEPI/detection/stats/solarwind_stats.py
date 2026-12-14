@@ -9,7 +9,8 @@ swind_day
 swind_epi
 """
 import pandas as pd
-from pySpyEPI.barrel import barrel_utils as bar_uts
+
+from pySpyEPI.utils import barrel as bar_uts
 from pySpyEPI.io.load import omni_load
 
 

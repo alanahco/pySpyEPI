@@ -15,14 +15,15 @@ import pandas as pd
 import os
 import numpy as np
 import matplotlib.pyplot as plt
-from pySpyEPI.barrel import barrel_utils as bar_uts
-from pySpyEPI.detection.stats import swarm_stats
+
 from pySpyEPI.detection import build
-from pySpyEPI.io.load import swarm_load as load
 from pySpyEPI.detection.stats import eia_stats
-from pySpyEPI.plotting import irr_plot
-from pySpyEPI.io.write import write
+from pySpyEPI.detection.stats import swarm_stats
 from pySpyEPI.io.load import det_load
+from pySpyEPI.io.load import swarm_load as load
+from pySpyEPI.io.write import write
+from pySpyEPI.plotting import irr_plot
+from pySpyEPI.utils import barrel as bar_uts
 
 
 def swarm_detect_daily(date_array, satellite, fdir, file_dir, fig_dir=None,

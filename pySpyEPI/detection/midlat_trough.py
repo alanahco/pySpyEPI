@@ -10,6 +10,7 @@ find_trough_lat
 """
 import pandas as pd
 import numpy as np
+
 from pySpyEPI.utils.calc import moving_average_same_length
 
 

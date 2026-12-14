@@ -10,6 +10,7 @@ eia_info
 import pandas as pd
 import numpy as np
 import warnings
+
 try:
     from pyValEIA.eia.detection import eia_complete
 except ImportError:
