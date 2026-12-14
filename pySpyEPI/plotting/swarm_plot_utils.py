@@ -118,12 +118,8 @@ def swarm_panel(ax, data_df, y_strs, t_str='time', cols=None, ylab='y data',
     # set time array
     t_data = data_df[t_str]
     # -------------------------------------------------------------------------
-
-    # Set lanbel locations ----------------------------------------------------
-    # x_lick = len(t_data) - 1
-    # xtick_loc = [math.ceil(x_lick * i / 10) for i in range(11)]
-
     leg_alphas = []
+
     # Iterate through y strings and plot --------------------------------------
     for y, col, style, mode, size in zip(y_strs, cols, styles, modes, sizes):
 

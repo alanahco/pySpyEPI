@@ -270,10 +270,12 @@ def coordinate_transform(V_along, V_cross, V_radial, R):
         Vetor in radial direction
     R : matrix
         rotation matrix defined by track_to_nec_rotation
+
     Returns
     -------
     VNEC : array-like
         3D array of NEC component Velocity
+
     Notes
     -----
     (satellite to NEC or NEC to MFA)
