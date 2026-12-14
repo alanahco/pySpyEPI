@@ -14,11 +14,11 @@ just_barrel
 """
 import numpy as np
 import pandas as pd
-import math
 from scipy.signal import savgol_filter
 from scipy.signal import find_peaks
 from scipy.ndimage import uniform_filter1d
-from pySpyEPI.barrel import barrel_utils
+
+from pySpyEPI.utils import barrel as barrel_utils
 
 
 def simple_barrel(x_sc, ne_sc, r_sc, direction='forward'):
@@ -104,14 +104,14 @@ def simple_barrel(x_sc, ne_sc, r_sc, direction='forward'):
                     del_y = y_roi[i] - strt_con_y
 
                 # Calculate Theta
-                theta = math.atan(del_y / del_x)
+                theta = np.atan(del_y / del_x)
                 if (2 * r_sc) >= (((del_x) ** 2 + (del_y) ** 2) ** 0.5):
-                    beta = math.asin((((del_x) ** 2 + (del_y) ** 2) ** 0.5)
-                                     / (2 * r_sc))
+                    beta = np.asin((((del_x) ** 2 + (del_y) ** 2) ** 0.5)
+                                   / (2 * r_sc))
                 else:
-                    beta = math.pi / 2
+                    beta = np.pi / 2
                 delta = beta - theta
-                deltas.append(delta * 180 / math.pi)
+                deltas.append(delta * 180 / np.pi)
 
             if len(x_roi) != 0:
 
@@ -401,11 +401,11 @@ def get_barrel_info(x_sec, ne, barrel_start=8, det_filt=5, width=3,
             by x_span / (np.nanmax(ne) * 10**exp)
     exp_inc : boolean
         if True (default), ne scaled by x_span / (np.nanmax(ne) * 10**exp)
-            where exp = int(math.log10(x_span)) - ex_scale
+            where exp = int(np.log10(x_span)) - ex_scale
         if False, ne scaled by x_span / (np.nanmax(ne) * 10**0)
     ex_scale : float
         scaling param for the exponent.
-        exp = int(math.log10(x_span)) - ex_scale
+        exp = int(np.log10(x_span)) - ex_scale
     filter_barrel : boolean
         if True (default), barrel will be filtered after all rollings
     svg_window : int
@@ -453,7 +453,7 @@ def get_barrel_info(x_sec, ne, barrel_start=8, det_filt=5, width=3,
     if scale_n:
         x_span = np.nanmax(x_sc) - np.nanmin(x_sc)
         if exp_inc:
-            exp = int(math.log10(x_span)) - ex_scale
+            exp = int(np.log10(x_span)) - ex_scale
         else:
             exp = 0
         scal_param = x_span / (np.nanmax(ne) * 10**exp)
@@ -580,11 +580,11 @@ def triple_barrel(data_df, barrel_start=8, det_filt=5, peak_width=3,
             by x_span / (np.nanmax(ne) * 10**exp)
     exp_inc : boolean
         if True (default), ne scaled by x_span / (np.nanmax(ne) * 10**exp)
-            where exp = int(math.log10(x_span)) - ex_scale
+            where exp = int(np.log10(x_span)) - ex_scale
         if False, ne scaled by x_span / (np.nanmax(ne) * 10**0)
     ex_scale : float
         scaling param for the exponent.
-        exp = int(math.log10(x_span)) - ex_scale
+        exp = int(np.log10(x_span)) - ex_scale
     filter_barrel : boolean
         if True (default), barrel will be filtered after all rollings
     svg_window : int
@@ -596,6 +596,7 @@ def triple_barrel(data_df, barrel_start=8, det_filt=5, peak_width=3,
         where True values are good data
         False, bad data
         default None, no density flag assumed
+
     Returns
     -------
     barrel_df : DataFrame
@@ -716,11 +717,11 @@ def just_barrel(IRR_data, barrel_start=8, det_filt=5, peak_width=3,
             by x_span / (np.nanmax(ne) * 10**exp)
     exp_inc : boolean
         if True (default), ne scaled by x_span / (np.nanmax(ne) * 10**exp)
-            where exp = int(math.log10(x_span)) - ex_scale
+            where exp = int(np.log10(x_span)) - ex_scale
         if False, ne scaled by x_span / (np.nanmax(ne) * 10**0)
     ex_scale : float
         scaling param for the exponent.
-        exp = int(math.log10(x_span)) - ex_scale
+        exp = int(np.log10(x_span)) - ex_scale
     filter_barrel : boolean
         if True (default), barrel will be filtered after all rollings
     svg_window : int
