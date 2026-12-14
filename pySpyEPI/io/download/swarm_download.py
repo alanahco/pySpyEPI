@@ -28,7 +28,7 @@ def download_and_unzip(
 
     Parameters
     ----------
-    ymd: datetime object
+    ymd : datetime object
         year month day of desired swarm file
     satellite : str
         satellite string 'A', 'B', or 'C'
@@ -68,16 +68,14 @@ def download_and_unzip(
     pr : boolean
         if True, already existing filenames will be printed
         default False
-    Returns
-    -------
-        No returns, just file downloaded to out_dir
 
     Notes
     -----
-        Default is an EFI file
-        Options found at https://swarm-diss.eo.esa.int/#
-        File format found at
-            https://swarmhandbook.earth.esa.int/article/product
+    Files are added to `out_dir`, with the default being
+    an EFI file. Options found at:
+    https://swarm-diss.eo.esa.int/#
+    File format found at:
+    https://swarmhandbook.earth.esa.int/article/product
     """
     # Adjsut the name based on if it is level 1b or level 2daily
     if level == '1b':
@@ -168,7 +166,7 @@ def download_advanced_files(ymd, satellite, out_dir, s_url=None,
 
     Parameters
     ----------
-    ymd: datetime object
+    ymd : datetime object
         year month day of desired swarm file
     satellite : str
         satellite string 'A', 'B', or 'C'
@@ -205,15 +203,14 @@ def download_advanced_files(ymd, satellite, out_dir, s_url=None,
     pr : boolean
         if True, already existing filenames will be printed
         default False
-    Returns
-    -------
-        No returns, just file downloaded to out_dir
+
     Notes
     -----
-        Default is an EFI file
-        Options found at https://swarm-diss.eo.esa.int/#
-        File format found at
-            https://swarmhandbook.earth.esa.int/article/product
+    Files are added to `out_dir`, with the default being
+    an EFI file. Options found at:
+    https://swarm-diss.eo.esa.int/#
+    File format found at:
+    https://swarmhandbook.earth.esa.int/article/product
     """
     if s_url is None:
         url1 = "https://swarm-diss.eo.esa.int/"
@@ -294,7 +291,7 @@ def downloadVIRES(ymd, satellite, base_dir, collection, measurements,
 
     Parameters
     ----------
-    ymd: datetime object
+    ymd : datetime object
         year month day of desired swarm file
     satellite : str
         satellite string 'A', 'B', or 'C'
@@ -312,9 +309,7 @@ def downloadVIRES(ymd, satellite, base_dir, collection, measurements,
     num_days : int kwarg
         number of days from starting date to be downloaded after initial
         file (default is 0)
-    Returns
-    -------
-        No returns, just file downloaded to out_dir
+
     Notes
     ----
     For SW_OPER_MAG{satellite}_HR_1B,

@@ -26,6 +26,9 @@ def mlat_flag(p_mlat, flags):
     -----
     Depletions above 40 degrees need to be treated skeptically
     Additionally if the only depletions are "super", be skeptical
+    non-1 flag indicates that candidate is present but not an EPI
+    1 flag means candidate is an EPI
+    no flag means no candidate and no EPI
     0 : no flag
     5, 10, 15 : abs(peak mlat) >= 40 degrees
         5 : at least one 1 flag between +/- 25
@@ -36,7 +39,7 @@ def mlat_flag(p_mlat, flags):
         X.1 means a 1 flag between 25 -> 35 AND 35 -> 40
         X.2 means a 1 flag between 25 and 35 but not 35 to 40
         X.3 means a 1 flag between 35 and 40 but not 25 to 35
-        X.4 means a non 1 flag between 25 and 40
+        X.4 means a non-1 flag between 25 and 40
     4, 8, 12 : abs(peak mlat) < 40 degrees and >= 35
         4 : at least one 1 flag between +/- 25
         8 : no flags between +/- 25
@@ -44,7 +47,7 @@ def mlat_flag(p_mlat, flags):
         Value can be X.0, X.1, or X.2
         X.0 means no flags between 25 and 35
         X.1 means a 1 flag between 25 and 35
-        X.2 means a non 1 flag between 25 and 35
+        X.2 means a non-1 flag between 25 and 35
     3, 6, 9 : abs(peak mlat) < 35 degrees and > 25
         3 : at least one 1 flag between 0 and +/- 25
         6 : no flags between +/- 25
