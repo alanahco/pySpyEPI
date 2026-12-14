@@ -6,4 +6,3 @@
 
 # Import the package modules and top-level classes
 from pySpyEPI.barrel import barrel_roll  # noqa F401
-from pySpyEPI.barrel import barrel_utils  # noqa F401
