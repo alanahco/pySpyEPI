@@ -1,15 +1,13 @@
-"""Functions to aid swarm  loading.
+"""Functions to aid Swarm loading.
 
 Created 19 February 2026
 alanahco
-
-List Functions
---------------
 """
 import numpy as np
 import cdflib
+
+from pySpyEPI.utils import barrel as bar_uts
 from pySpyEPI.utils import calc
-from pySpyEPI.barrel import barrel_utils as bar_uts
 
 
 def load_cdf_data(file_path, variable_names):
@@ -30,7 +28,7 @@ def load_cdf_data(file_path, variable_names):
     return {var: cdf.varget(var) for var in variable_names}, cdf
 
 
-# CHange below function to have a radius input
+# Change below function to have a radius input
 def extract_common_coords(cdf_file, satellite):
     """Extract data from cdf_file.
 
