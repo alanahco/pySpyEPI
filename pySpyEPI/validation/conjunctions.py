@@ -9,11 +9,12 @@ goldcon
 reduce_conj
 gold_by_lon
 """
-from pySpyEPI.utils.sats import gold_utils as gu
+import datetime as dt
 import pandas as pd
 import numpy as np
-from pySpyEPI.barrel import barrel_utils
-import datetime as dt
+
+from pySpyEPI.utils import barrel as barrel_utils
+from pySpyEPI.utils.sats import gold_utils as gu
 
 
 def goldcon(time, mlat, lon, max_mindif=60, max_mlat=40):
