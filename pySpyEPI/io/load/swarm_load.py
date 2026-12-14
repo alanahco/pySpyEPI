@@ -276,7 +276,7 @@ def load_all(start_date, end_date, satellite, fdir, IRR=True, EFI=True,
         default 0
     Returns
     -------
-    data : Dictionary
+    data : dict
          dictionary containing all True datasets
          as long as data is present
     IRR : bool

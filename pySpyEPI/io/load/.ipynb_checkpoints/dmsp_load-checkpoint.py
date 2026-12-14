@@ -27,9 +27,9 @@ from pySpyEPI.utils.sats import dmsp_utils as ddu
 
 
 def cda_dmsp(st, ed, sat_num):
-    """Donwload and read DMSP data from cdaWeb.
+    """Download and read DMSP data from cdaWeb.
 
-    Pramaters:
+    Parameters:
     ----------
     st : datetime
         time of desired data start

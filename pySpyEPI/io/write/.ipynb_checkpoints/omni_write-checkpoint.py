@@ -62,7 +62,19 @@ def sw_year_save(day_st, day_ed, file_dir, param='SYM_H', mval=-30, below=True,
 def sw_epi(date_array, sat, epi_dir, year_dir):
     """Iterate through EPI files and save Solar wind info.
 
-    Notes: includes how long after dip
+    Parameters
+    ------------
+    date_array : pd.DatetimeIndex
+        Index of datetimes
+    sat : str
+        Satellite indicator string
+    epi_dir : str
+        Root directory to which data will be downloaded
+    year_dir : str
+        Sub-directory to which data will be downloaded
+    Notes
+    ------
+    Includes how long after dip
     in AL or SYM H was the EPI. What was the min? How close was the time to the
     minimum
     Also use swind_year data for this and include B field values where

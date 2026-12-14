@@ -282,7 +282,6 @@ def swarm_detect_daily(date_array, satellite, fdir, file_dir, fig_dir=None,
             lt = IRR_auroral['lt'].values
             lt = lt.astype('datetime64[us]')
             alt = IRR_auroral['altitude'].values
-            # ne_flag = IRR_auroral['ne_flag'].values
             nflag_mask = IRR_auroral['ne_flag'] <= 2
 
             # Make sure that the majority of points are not Nans
@@ -425,6 +424,7 @@ def open_dayb4_check(IRR, fdir, satellite, mlat_thresh=70, IRR_only=False,
     min_np : float
         minimum density allowed before flagged as bad
         default 0
+
     Returns
     -------
     IRR_update : pd.DataFrame
