@@ -2,7 +2,8 @@
 
 import numpy as np
 import unittest
-from pySpyEPI.barrel import barrel_utils as bu
+
+from pySpyEPI.utils import barrel as bu
 
 
 class TestBarrelUtils(unittest.TestCase):

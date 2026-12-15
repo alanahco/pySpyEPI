@@ -21,8 +21,8 @@ is_dark
 """
 import pandas as pd
 import numpy as np
-from scipy.signal import butter, filtfilt
 from numpy.fft import fft, fftfreq
+
 import pydarn
 
 
@@ -37,15 +37,17 @@ def detect_outliers(arr):
     -------
     outlier_indices: numpy array object
         array of indices where arr has outliers
-    Notes:
-    ------
+
+    Notes
+    -----
     Uses InterQuartile Range (IQR)
     IQR = q3-q1
     outlier > q3 + 1.5*IQR
     outlier < q1 - 1.5*IQR
     """
     arr = np.array(arr)
-    if len(arr[np.isfinite(arr)]) > 0:
+
+    if len(arr[np.isfinite(arr)]) > 0 and arr.size > 1:
         q1 = np.percentile(arr[np.isfinite(arr)], 25)
         q3 = np.percentile(arr[np.isfinite(arr)], 75)
         IQR = q3 - q1
@@ -139,105 +141,6 @@ def calc_delta_ne(ne, t=40, freq=1, divNe=True):
         return delta_ne
 
 
-def bandpass_filter(data, fs, order=4, lowcut=None, highcut=None, type='band'):
-    """Apply a Butterworth bandpass filter.
-
-    Parameters
-    ----------
-        data : array-like
-            The input signal to filter.
-        fs : float
-            Sampling frequency in Hz.
-        lowcut : float
-            Low frequency cutoff in Hz.
-        highcut : float
-            High frequency cutoff in Hz.
-        order : int
-            Filter order.
-        type : str kwarg 'band' default
-            determines what type of filter
-            including 'band', 'high', and
-            'low
-    Returns
-    -------
-        Filtered data (same shape as input).
-    """
-    nyq = 0.5 * fs  # Nyquist Frequency
-    if type == 'band':
-        low = lowcut / nyq
-        high = highcut / nyq
-        b, a = butter(order, [low, high], btype=type)  # Bandpass
-    elif type == 'high':
-        high = highcut / nyq
-        b, a = butter(order, [high], btype=type)  # Highpass
-    elif type == 'low':
-        low = lowcut / nyq
-        b, a = butter(order, [low], btype=type)  # Lowpass
-    y = filtfilt(b, a, data)
-    return y
-
-
-def highpass_filter(data, cutoff, fs, order):
-    """Filter magnetic field data with high pass filter.
-
-    Parameters
-    ----------
-    data : array-like
-        dataset to be filtered
-    cutoff : float
-        cutoff frequency
-    fs : int
-        data cadence
-    order : int
-        order for butterworth filter
-    Returns
-    -------
-    filtered data
-    """
-    nyq = 0.5 * fs
-    norm_cutoff = cutoff / nyq
-    b, a = butter(order, norm_cutoff, btype='high')
-    return filtfilt(b, a, data)
-
-
-def naninterp(data):
-    """Linearly interpolate over NaNs in 1D or 2D NumPy arrays.
-
-    Parameters
-    ----------
-    data: np.ndarray, can be 1D or 2D. In 2D, rows = time, cols = components.
-
-    Returns
-    -------
-    np.ndarray of same shape as input, with NaNs linearly interpolated.
-
-    Notes
-    -----
-    raises value error if the input array is not 1D or 2D
-    """
-    data = np.asarray(data)
-    if data.ndim == 1:
-        x = np.arange(data.shape[0])
-        y = data.copy()
-        nans = np.isnan(y)
-        if not np.all(nans):  # Avoid all-NaN case
-            y[nans] = np.interp(x[nans], x[~nans], y[~nans])
-        return y
-    elif data.ndim == 2:
-        data_interp = data.copy()
-        for i in range(data.shape[1]):
-            x = np.arange(data.shape[0])
-            y = data[:, i]
-            nans = np.isnan(y)
-            if np.all(nans):
-                continue
-            y[nans] = np.interp(x[nans], x[~nans], y[~nans])
-            data_interp[:, i] = y
-        return data_interp
-    else:
-        raise ValueError("Input array must be 1D or 2D.")
-
-
 def compute_dynamic_spectra(signal, f=50, win_size=1024, step_size=500):
     """Compute dynamic spectrum (sliding FFT) of signal w/ amplitude norm.
 
@@ -291,17 +194,14 @@ def safe_nanmedian(arr):
     Parameters
     ----------
     arr : array-like
-        array of numbers with or without nans
+        Array of numbers with or without nans
 
     Returns
     -------
-    np.nanmedian(arr) : array-like
-        median of array without nans
-        if whole array is nans, nan returned.
+    float
+        Median of array without NaNs or NaN if the whole array is NaNs or empty.
     """
-    if arr.size == 0 or np.all(np.isnan(arr)):
-        return np.nan
-    return np.nanmedian(arr)
+    return safe_nanfunc(arr, np.nanmedian)
 
 
 def safe_nanmean(arr):
@@ -310,21 +210,19 @@ def safe_nanmean(arr):
     Parameters
     ----------
     arr : array-like
-        array of numbers with or without nans
+        Array of numbers with or without nans
 
     Returns
     -------
-    array-like
-        standard deviation of array without nans.
-        if whole array is nans, nan returned.
+    float
+        Mean of the input array without nans. If whole array is nans, nan
+        returned.
     """
-    if arr.size == 0 or np.all(np.isnan(arr)):
-        return np.nan
-    return np.nanmean(arr)
+    return safe_nanfunc(arr, np.nanmean)
 
 
 def safe_nanstd(arr):
-    """Get mean of array if it is not all nan or length equal to 0.
+    """Get the standard deviation of an array if it is not all nan or empty.
 
     Parameters
     ----------
@@ -333,13 +231,31 @@ def safe_nanstd(arr):
 
     Returns
     -------
-    array-like
-        array of numbers with or without nans
-        if whole array is nans, nan returned.
+    float
+        Standard deviation of numbers with or without nans. If the whole array
+        is NaNs or of length zero, NaN is returned.
+    """
+    return safe_nanfunc(arr, np.nanstd)
+
+
+def safe_nanfunc(arr, func_name):
+    """Apply a function to an array, testing to see if it is all NaN or empty.
+
+    Parameters
+    ----------
+    arr : array-like
+        Input array of data with or without NaNs.
+    func_name : function
+        Function to apply to the data, expects `arr` as input.
+
+    Returns
+    -------
+    float
+        Output from `func_name` or NaN, if all data is NaN or `arr` is empty.
     """
     if arr.size == 0 or np.all(np.isnan(arr)):
         return np.nan
-    return np.nanstd(arr)
+    return func_name(arr)
 
 
 def moving_average_same_length(arr, window):

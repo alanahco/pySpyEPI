@@ -7,13 +7,13 @@ List Functions
 flag_markers
 algorithm_example
 """
-import numpy as np
-import matplotlib.gridspec as gridspec
+from matplotlib import gridspec
 import matplotlib.pyplot as plt
-import math
+import numpy as np
+import warnings
+
 from pySpyEPI.barrel import barrel_roll
 from pySpyEPI.plotting import barrel_plot
-import warnings
 from pySpyEPI.plotting import plotL1
 
 
@@ -213,11 +213,11 @@ def algorithm_example(data_df, barrel_df, peaks, properties, stats_df, sat,
             by x_span / (np.nanmax(ne) * 10**exp)
     exp_inc : boolean
         if True (default), ne scaled by x_span / (np.nanmax(ne) * 10**exp)
-            where exp = int(math.log10(x_span)) - ex_scale
+            where exp = int(np.log10(x_span)) - ex_scale
         if False, ne scaled by x_span / (np.nanmax(ne) * 10**0)
     ex_scale : float
         scaling param for the exponent.
-        exp = int(math.log10(x_span)) - ex_scale
+        exp = int(np.log10(x_span)) - ex_scale
     day_include : boolean
         if True (default), day will be included in title
         if False, only times will be included in title
@@ -280,7 +280,7 @@ def algorithm_example(data_df, barrel_df, peaks, properties, stats_df, sat,
     if scale_n:
         x_span = np.nanmax(x_sc) - np.nanmin(x_sc)
         if exp_inc:
-            exp = int(math.log10(x_span)) - ex_scale
+            exp = int(np.log10(x_span)) - ex_scale
         else:
             exp = 0
         scal_param = x_span / (np.nanmax(ne) * 10**exp)

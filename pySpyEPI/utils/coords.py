@@ -22,7 +22,8 @@ geodetic_to_ecef
 import pandas as pd
 import numpy as np
 from scipy.signal import butter, filtfilt
-from pySpyEPI.utils import calc
+
+from pySpyEPI.utils import filters
 
 try:
     import apexpy
@@ -179,7 +180,7 @@ def NEC_2_MFA(B_NEC):
         HP filt Z in 1 sec
     """
     fs = 50  # Hz
-    B_NEC_interp = calc.naninterp(B_NEC)
+    B_NEC_interp = filters.naninterp(B_NEC)
 
     # --- Step 1: Smooth NEC field with 60 s low-pass Butterworth filter ---
     cutoff = 1 / 60  # Hz
@@ -196,9 +197,9 @@ def NEC_2_MFA(B_NEC):
     B_MFA = np.einsum('nij,nj->ni', R, B_NEC_interp)
 
     # High-pass filters
-    B_MFA_hp60_par = calc.highpass_filter(B_MFA[:, 0], 1 / 60, fs, order=2)
-    B_MFA_hp2_zon = calc.highpass_filter(B_MFA[:, 1], 0.5, fs, order=4)
-    B_MFA_hp2_par = calc.highpass_filter(B_MFA[:, 0], 0.5, fs, order=4)
+    B_MFA_hp60_par = filters.highpass_filter(B_MFA[:, 0], 1 / 60, fs, order=2)
+    B_MFA_hp2_zon = filters.highpass_filter(B_MFA[:, 1], 0.5, fs, order=4)
+    B_MFA_hp2_par = filters.highpass_filter(B_MFA[:, 0], 0.5, fs, order=4)
 
     return B_MFA, B_MFA_hp60_par, B_MFA_hp2_zon, B_MFA_hp2_par
 

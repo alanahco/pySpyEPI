@@ -9,12 +9,13 @@ gold_ax
 zdrift_plot
 gold_swarm_single
 """
-import matplotlib.pyplot as plt
 import cartopy.crs as ccrs
+import matplotlib.pyplot as plt
 from matplotlib.colors import Normalize
 import matplotlib.ticker as mticker
-import matplotlib.gridspec as gridspec
+from matplotlib import gridspec
 import numpy as np
+
 from pySpyEPI.plotting import plotL1
 from pySpyEPI.utils.calc import moving_median
 
