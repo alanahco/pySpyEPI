@@ -1,0 +1,19 @@
+title: pySpyEPI
+version: 0.0.1
+cff-version: 1.2.0
+type: software
+repository-code: "https://github.com/alanahco/pySpyEPI"
+authors:
+  - family-names: "Cardenas-O'Toole"
+    given-names: "Alanah"
+    affiliation: "University of Michigan"
+    orcid: "https://orcid.org/0000-0001-9665-3273"
+  - family-names: "Zou"
+    given-names: "Shasha"
+    affiliation: "University of Michigan"
+  - family-names: "Smirnova"
+    given-names: "Maria"
+    affiliation: "University of Michigan"
+  - family-names: "Kwon"
+    given-names: "Grace"
+    affiliation: "University of Michigan"
