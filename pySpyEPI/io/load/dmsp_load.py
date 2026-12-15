@@ -42,9 +42,6 @@ def cda_dmsp(st, ed, sat_num):
     # Access CDA web
     cdas = CdasWs()
 
-    # Get date for data access
-    today = dt.datetime.now().strftime('%Y-%B-%d')
-
     # Get dataset
     datasets = cdas.get_datasets(observatoryGroup='DMSP')
 
