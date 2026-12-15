@@ -149,6 +149,10 @@ def compute_magnetic_coords(lats, lons, rad_km, time):
         L shells for each point
     """
     # Get Apex
+    # raise error if apexpy is not available
+    if apexpy is None:
+        raise ValueError('apexpy is not available.')
+
     apex_swarm = apexpy.Apex(date=time[0])
 
     # Calculate at certain altitude
