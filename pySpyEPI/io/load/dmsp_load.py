@@ -13,7 +13,6 @@ import glob
 import h5py
 import pandas as pd
 import numpy as np
-import datetime as dt
 from cdasws import CdasWs, TimeInterval
 from cdasws.datarepresentation import DataRepresentation as dr
 from pySpyEPI.utils import coords
