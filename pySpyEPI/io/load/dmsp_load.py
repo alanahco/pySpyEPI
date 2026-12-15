@@ -3,11 +3,6 @@
 Updated 21 February 2026
 alanahco
 
-Note
-----
-from IPython.core.display import HTML was original
-from IPython.display import display, HTML recommended but untested
-
 List Functions
 --------------
 cda_dmsp
@@ -19,7 +14,6 @@ import h5py
 import pandas as pd
 import numpy as np
 import datetime as dt
-from IPython.display import display, HTML
 from cdasws import CdasWs, TimeInterval
 from cdasws.datarepresentation import DataRepresentation as dr
 from pySpyEPI.utils import coords
@@ -51,10 +45,6 @@ def cda_dmsp(st, ed, sat_num):
     # Get date for data access
     today = dt.datetime.now().strftime('%Y-%B-%d')
 
-    # display link information
-    def display_link(url: str, text: str) -> None:
-        display(HTML(f'<a href="{url}" target="_blank">{text}</a>'))
-
     # Get dataset
     datasets = cdas.get_datasets(observatoryGroup='DMSP')
 
@@ -72,8 +62,6 @@ def cda_dmsp(st, ed, sat_num):
 
     # display info about dataset that was selected
     print(f'\nSelected dataset: {dataset_id} (doi:{doi})')
-    display_link(dataset['Notes'], 'Notes')
-    display(HTML(f'<b>Data Citation</b>: {cdas.get_citation(doi)}. {today}.'))
 
     # set up variables
     variables = cdas.get_variables(doi)
