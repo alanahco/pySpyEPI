@@ -1,4 +1,5 @@
-"""Plotting functions for IRR data
+"""Plotting functions for IRR data.
+
 Updated : 23 February 2026
 alanahco
 
@@ -8,14 +9,14 @@ ne_ibarrel
 ne_2barrel
 fft_ax
 """
-import numpy as np
+from matplotlib import gridspec
 import matplotlib.pyplot as plt
-import matplotlib.gridspec as gridspec
-import math
-from pySpyEPI.plotting import plotL1
-from pySpyEPI.plotting import swarm_plot_utils as spu
 import matplotlib.ticker as mticker
 from matplotlib.colors import Normalize
+import numpy as np
+
+from pySpyEPI.plotting import plotL1
+from pySpyEPI.plotting import swarm_plot_utils as spu
 
 
 def ne_ibarrel(IRR_data, satellite, barrel_df, peaks,
@@ -153,7 +154,7 @@ def ne_ibarrel(IRR_data, satellite, barrel_df, peaks,
     leg_ax = fig.add_subplot(gs[next_pan, 3])
 
     x_lick = len(IRR_data['time']) - 1
-    xtick_loc = [math.ceil(x_lick * i / 10) for i in range(11)]
+    xtick_loc = [np.ceil(x_lick * i / 10) for i in range(11)]
 
     if next_pan % 2 == 0:
         x_on = True
@@ -388,7 +389,7 @@ def ne_2barrel(IRR_data, satellite, barrel_df, peaks,
     leg_ax = fig.add_subplot(gs[next_pan, 3])
 
     x_lick = len(IRR_data['time']) - 1
-    xtick_loc = [math.ceil(x_lick * i / 10) for i in range(11)]
+    xtick_loc = [np.ceil(x_lick * i / 10) for i in range(11)]
 
     if next_pan % 2 == 0:
         x_on = True
@@ -489,8 +490,8 @@ def ne_2barrel(IRR_data, satellite, barrel_df, peaks,
 
 def fft_ax(spec, time_axis, freq_axis, ax, cax, t1, fs=14,
            amp_lab=r'($cm^{-3}$)'):
-    """
-    Plot the dynamic spectrum as a heatmap in a single panel
+    """Plot the dynamic spectrum as a heatmap in a single panel.
+
     Parameters
     ----------
     spec : 2D array

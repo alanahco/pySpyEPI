@@ -1,4 +1,5 @@
-"""Load OMNI data
+"""Load OMNI data.
+
 Created 19 February 2026
 alanahco
 
@@ -11,7 +12,7 @@ from cdasws.datarepresentation import DataRepresentation as dr
 
 
 def get_OMNI(t1, t2):
-    """ obtain OMNI data and return as a dataframe for OMNI_HRO_5MIN
+    """Obtain OMNI data and return as a dataframe for OMNI_HRO_5MIN.
 
     Parameters
     ----------
@@ -19,7 +20,6 @@ def get_OMNI(t1, t2):
         starting time
     t2 : datetime
         ending time
-
     Returns
     -------
     OMNI_data : dataframe

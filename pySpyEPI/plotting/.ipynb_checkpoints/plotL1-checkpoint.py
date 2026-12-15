@@ -1,4 +1,5 @@
-""" Level 1 plotting functions
+"""Level 1 plotting functions.
+
 Updated 20 February 2026
 List of Functions:
     - format_latitude_labels
@@ -25,8 +26,7 @@ import colorsys
 
 
 def format_latitude_labels(ax, xy='x', dec=0):
-    """
-    Formats the latitude axis labels with degree symbols and N/S suffixes.
+    """Format the latitude axis labels with degree symbols and N/S suffixes.
 
     Parameters
     ----------
@@ -97,7 +97,7 @@ def plot_maglat_panel(data_df, ax=None, cax=None, fs=15,
                       time_str='time', lon_str='lon',
                       lt_hr_str='lt_hour', mlat_str='mlat', lt_str='lt',
                       lat_str='lat', lat_lines=True, maj_num=11):
-    """Plots Mag_Lat vs Longitude.
+    """Plot Mag_Lat vs Longitude.
 
     Parameters
     ----------
@@ -157,10 +157,11 @@ def plot_maglat_panel(data_df, ax=None, cax=None, fs=15,
     ax.set_ylabel("Geographic Longitude", fontsize=fs)
 
     # format longitude labels
-    if abs(min(y)) - abs(max(y)) < 4:
+    if abs(abs(min(y)) - abs(max(y))) < 4:
         dec = 1
     else:
         dec = 0
+
     format_longitude_labels(ax, xy='y', dec=dec)
     ax.tick_params(axis='y', labelsize=fs)
     ax.set_xlim([data_df[time_str].iloc[0], data_df[time_str].iloc[-1]])
@@ -241,7 +242,8 @@ def plot_maglat_panel(data_df, ax=None, cax=None, fs=15,
 
 def add_lat_lines(data_df, ax, lat_val, lat_type='mlat', col=None,
                   dir='NS', style=None, t_str='time'):
-    """ Add latitude lines to a plot
+    """Add latitude lines to a plot.
+
     Parameters
     ----------
     data_df : dataframe
@@ -323,7 +325,8 @@ def add_lat_lines(data_df, ax, lat_val, lat_type='mlat', col=None,
 def adjust_axes_time(x_val, ax, xtime, xlab='x', ylab='y',
                      time_bool=False, leg=True, fs=14, x_on=True, sci_y=False,
                      minor_ticks=True, xgrid=True, maj_num=11):
-    """ Adjust axes based on TIME.
+    """Adjust axes based on TIME.
+
     Parameters
     ----------
     x_val : array-like
@@ -414,8 +417,7 @@ def adjust_axes_time(x_val, ax, xtime, xlab='x', ylab='y',
 
 def make_legend(leg_ax, leg_labs, leg_cols, leg_styles, modes, ls_marker=None,
                 leg_alphas=None, lwidths=None, **kwargs):
-    """
-    Create a custom legend on a given axis. Chat GPT aid
+    """Create a custom legend on a given axis.
 
     Parameters
     ----------
@@ -497,7 +499,8 @@ def make_legend(leg_ax, leg_labs, leg_cols, leg_styles, modes, ls_marker=None,
 
 def add_peak_shading(ax_list, x_data, properties, col='yellow', alpha=0.1,
                      axis='x'):
-    """ Add shading to each panel in ax_list
+    """Add shading to each panel in ax_list.
+
     Parameters
     ----------
     ax_list : list

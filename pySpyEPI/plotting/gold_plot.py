@@ -1,5 +1,5 @@
+"""GOLD plotting Functions.
 
-"""GOLD plotting Functions
 alanahco
 Created 14 April 2026
 
@@ -9,12 +9,13 @@ gold_ax
 zdrift_plot
 gold_swarm_single
 """
-import matplotlib.pyplot as plt
 import cartopy.crs as ccrs
+import matplotlib.pyplot as plt
 from matplotlib.colors import Normalize
 import matplotlib.ticker as mticker
-import matplotlib.gridspec as gridspec
+from matplotlib import gridspec
 import numpy as np
+
 from pySpyEPI.plotting import plotL1
 from pySpyEPI.utils.calc import moving_median
 
@@ -24,7 +25,7 @@ def gold_ax(axg, Gdc1, heat_param, vmin, vmax, cax=None,
             pan='both', side='left', t_color='k', t_loc='inside',
             lon_type='lon', lat_type='mlat', facecolor=None,
             tformat='%d %b %H:%M UT', fs=12, cax_loc='right'):
-    """ Plot GOLD axis panel
+    """Plot GOLD axis panel.
 
     Parameters
     ----------

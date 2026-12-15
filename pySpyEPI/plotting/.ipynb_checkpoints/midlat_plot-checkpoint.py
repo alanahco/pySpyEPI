@@ -1,4 +1,5 @@
 """Midlat trough plotting.
+
 Updated 21 February 2026
 alanahco
 

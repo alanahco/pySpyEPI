@@ -1,4 +1,5 @@
 """Midlat trough plotting.
+
 Updated 21 February 2026
 alanahco
 
@@ -6,11 +7,12 @@ List Functions
 --------------
 trough_plot
 """
-import numpy as np
+from matplotlib import gridspec
 from matplotlib import patches
-import matplotlib.gridspec as gridspec
 import matplotlib.ticker as mticker
 import matplotlib.pyplot as plt
+import numpy as np
+
 from pySpyEPI.plotting import plotL1
 from pySpyEPI.detection.midlat_trough import zero_crossings, find_trough_lat
 from pySpyEPI.utils.calc import moving_average_same_length

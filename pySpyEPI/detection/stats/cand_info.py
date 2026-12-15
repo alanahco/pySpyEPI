@@ -1,12 +1,15 @@
 """Save peak info.
+
 Created 19 February 2026
 alanahco
+
 List Functions
 --------------
 center_stats
 """
 import pandas as pd
 import numpy as np
+
 from pySpyEPI.detection.test_candidates import test_peaks
 from pySpyEPI.detection.flag_detections import mlat_flag
 
@@ -17,6 +20,7 @@ def epi_stats(time, lat, lon, mlat, mlon, lt, lshell, alt, peaks, properties,
               utest_mask=None, min_height=10**4, min_perc=10, wdr50_set=0.995,
               wdr20_set=0.95):
     """Collect information about candidate EPIs.
+
     Parameters
     ----------
     time, lat, lon, mlat, mlon, lt, lshell, alt : array-like
