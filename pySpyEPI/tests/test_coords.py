@@ -10,6 +10,11 @@ import numpy as np
 import unittest
 from pySpyEPI.utils import coords
 
+try:
+    import apexpy
+except ImportError:
+    apexpy = None
+
 
 class TestTimeFuncs(unittest.TestCase):
     """Tests for time-handling functions."""
@@ -152,6 +157,7 @@ class TestLocFuncs(unittest.TestCase):
         self.assertTupleEqual(self.out.shape, (3, 4))
         return
 
+    @unittest.skipIf(apexpy is None, "cannot test apexpy without module")
     def test_compute_magnetic_coords_mag_type(self):
         """Test the mag coord calculation for different coord systems."""
         # Define the heights
