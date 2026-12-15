@@ -21,16 +21,17 @@ keywords = [
 ]
 dependencies = [
   "cartopy",
+  "cdasws",
   "cdflib",
+  "cmocean",
+  "madrigalWeb",
   "matplotlib",
   "netCDF4",
   "numpy",
   "pandas",
   "pydarn",
   "scipy",
-  "madrigalWeb",
-  "viresclient",
-  "cdasws",
+  "viresclient"
   ]
   
 [project.optional-dependencies]
