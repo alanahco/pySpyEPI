@@ -1,4 +1,5 @@
-"""Calculation Functions
+"""Calculation Functions.
+
 Created 19 February 2026
 alanahco
 
@@ -26,13 +27,14 @@ import pydarn
 
 
 def detect_outliers(arr):
-    """ Detect outliers in an array
-    Parameters:
-    -----------
+    """Detect outliers in an array.
+
+    Parameters
+    ----------
     arr: numpy array object
         set of numbers
-    Returns:
-    --------
+    Returns
+    -------
     outlier_indices: numpy array object
         array of indices where arr has outliers
     Notes:
@@ -57,7 +59,8 @@ def detect_outliers(arr):
 
 
 def moving_median(arr, window):
-    """ Calculate moving median with NaN handling and same-length output
+    """Calculate moving median with NaN handling and same-length output.
+
     Parameters
     ----------
     arr : array-like
@@ -75,7 +78,8 @@ def moving_median(arr, window):
 
 
 def moving_std(arr, window=3):
-    """ calculate a moving standard deviation
+    """Calculate a moving standard deviation.
+
     Parameters
     ----------
     arr : array-like
@@ -93,7 +97,8 @@ def moving_std(arr, window=3):
 
 
 def calc_delta_ne(ne, t=40, freq=1, divNe=True):
-    """calculate delta Ne at set t as defined by
+    """Calculate delta Ne at set t.
+
     Parameters
     ----------
     ne : array-like
@@ -137,7 +142,8 @@ def calc_delta_ne(ne, t=40, freq=1, divNe=True):
 def bandpass_filter(data, fs, order=4, lowcut=None, highcut=None, type='band'):
     """Apply a Butterworth bandpass filter.
 
-    Parameters:
+    Parameters
+    ----------
         data : array-like
             The input signal to filter.
         fs : float
@@ -152,7 +158,8 @@ def bandpass_filter(data, fs, order=4, lowcut=None, highcut=None, type='band'):
             determines what type of filter
             including 'band', 'high', and
             'low
-    Returns:
+    Returns
+    -------
         Filtered data (same shape as input).
     """
     nyq = 0.5 * fs  # Nyquist Frequency
@@ -171,7 +178,8 @@ def bandpass_filter(data, fs, order=4, lowcut=None, highcut=None, type='band'):
 
 
 def highpass_filter(data, cutoff, fs, order):
-    """ High Pass filter for magnetic field data
+    """Filter magnetic field data with high pass filter.
+
     Parameters
     ----------
     data : array-like
@@ -193,8 +201,7 @@ def highpass_filter(data, cutoff, fs, order):
 
 
 def naninterp(data):
-    """
-    Linearly interpolate over NaNs in 1D or 2D NumPy arrays.
+    """Linearly interpolate over NaNs in 1D or 2D NumPy arrays.
 
     Parameters
     ----------
@@ -232,9 +239,7 @@ def naninterp(data):
 
 
 def compute_dynamic_spectra(signal, f=50, win_size=1024, step_size=500):
-    """
-    Compute the dynamic spectrum (sliding FFT) of a signal with proper
-    amplitude normalization.
+    """Compute dynamic spectrum (sliding FFT) of signal w/ amplitude norm.
 
     Parameters
     ----------
@@ -281,7 +286,18 @@ def compute_dynamic_spectra(signal, f=50, win_size=1024, step_size=500):
 
 
 def safe_nanmedian(arr):
-    """ Get mean of array if it is not all nan or length equal to 0
+    """Get mean of array if it is not all nan or length equal to 0.
+
+    Parameters
+    ----------
+    arr : array-like
+        array of numbers with or without nans
+
+    Returns
+    -------
+    np.nanmedian(arr) : array-like
+        median of array without nans
+        if whole array is nans, nan returned.
     """
     if arr.size == 0 or np.all(np.isnan(arr)):
         return np.nan
@@ -289,7 +305,18 @@ def safe_nanmedian(arr):
 
 
 def safe_nanmean(arr):
-    """ Get mean of array if it is not all nan or length equal to 0
+    """Get mean of array if it is not all nan or length equal to 0.
+
+    Parameters
+    ----------
+    arr : array-like
+        array of numbers with or without nans
+
+    Returns
+    -------
+    array-like
+        standard deviation of array without nans.
+        if whole array is nans, nan returned.
     """
     if arr.size == 0 or np.all(np.isnan(arr)):
         return np.nan
@@ -297,7 +324,18 @@ def safe_nanmean(arr):
 
 
 def safe_nanstd(arr):
-    """ Get mean of array if it is not all nan or length equal to 0
+    """Get mean of array if it is not all nan or length equal to 0.
+
+    Parameters
+    ----------
+    arr : array-like
+        array of numbers with or without nans
+
+    Returns
+    -------
+    array-like
+        array of numbers with or without nans
+        if whole array is nans, nan returned.
     """
     if arr.size == 0 or np.all(np.isnan(arr)):
         return np.nan
@@ -305,8 +343,7 @@ def safe_nanstd(arr):
 
 
 def moving_average_same_length(arr, window):
-    """
-    Computes the moving average with output length same as input.
+    """Compute the moving average with output length same as input.
 
     Parameters
     ----------
@@ -326,8 +363,23 @@ def moving_average_same_length(arr, window):
 
 
 def is_dark(lat, lon, time, height_km=300):
-    """
-    Returns:
+    """Determine if coordinate is in darkness by lat, lon, time, and alt.
+
+    Parameters
+    ----------
+    lat : float
+        geo latitude
+    lon : float
+        geo longitude
+    time : datetime
+        universal time
+    height_km : float
+        altitude in km
+        if none provided, default is 300 km
+    Returns
+    -------
+    int(d < 90): integer
+        indicates if dark or sunlit
         1 -> dark
         0 -> sunlit
     """

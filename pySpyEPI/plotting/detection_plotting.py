@@ -1,4 +1,5 @@
-"""Detection Plotting tools and plots
+"""Detection Plotting tools and plots.
+
 alanahco
 09 July 2026
 List Functions
@@ -6,20 +7,20 @@ List Functions
 flag_markers
 algorithm_example
 """
-import numpy as np
-import matplotlib.gridspec as gridspec
+from matplotlib import gridspec
 import matplotlib.pyplot as plt
-import math
+import numpy as np
+import warnings
+
 from pySpyEPI.barrel import barrel_roll
 from pySpyEPI.plotting import barrel_plot
-import warnings
 from pySpyEPI.plotting import plotL1
 
 
 def flag_markers(ax, peaks, properties, stats_df, barrel_df,
                  col_pass='C1', col_fail='#32CD32', col_mlat_flag='#E8BCF0',
                  use_barrel=True, fail_gradient=True, light_range=None):
-    """Plot the flags in different styles
+    """Plot the flags in different styles.
 
     Parameters
     ----------
@@ -163,7 +164,6 @@ def algorithm_example(data_df, barrel_df, peaks, properties, stats_df, sat,
                       scale_n=True, exp_inc=True,
                       ex_scale=2, day_include=True, xlab='Time (s)',
                       wdr_ylim=None, n_unit='$cm^{-3}$', fs=15):
-
     """Plot an example of the algorithm for EPI detection.
 
     Parameters
@@ -213,11 +213,11 @@ def algorithm_example(data_df, barrel_df, peaks, properties, stats_df, sat,
             by x_span / (np.nanmax(ne) * 10**exp)
     exp_inc : boolean
         if True (default), ne scaled by x_span / (np.nanmax(ne) * 10**exp)
-            where exp = int(math.log10(x_span)) - ex_scale
+            where exp = int(np.log10(x_span)) - ex_scale
         if False, ne scaled by x_span / (np.nanmax(ne) * 10**0)
     ex_scale : float
         scaling param for the exponent.
-        exp = int(math.log10(x_span)) - ex_scale
+        exp = int(np.log10(x_span)) - ex_scale
     day_include : boolean
         if True (default), day will be included in title
         if False, only times will be included in title
@@ -280,7 +280,7 @@ def algorithm_example(data_df, barrel_df, peaks, properties, stats_df, sat,
     if scale_n:
         x_span = np.nanmax(x_sc) - np.nanmin(x_sc)
         if exp_inc:
-            exp = int(math.log10(x_span)) - ex_scale
+            exp = int(np.log10(x_span)) - ex_scale
         else:
             exp = 0
         scal_param = x_span / (np.nanmax(ne) * 10**exp)
@@ -492,7 +492,8 @@ def detection_plot(data_df, x_str, barrel_df, stats_df, peaks, properties,
                    xlab=None, n_type='p', n_unit='$cm^{-3}$', lon_lim=None,
                    time_str='time', lon_str='lon', lt_hr_str='lt_hr',
                    mlat_str='mlat', lt_str='lt', lat_str='lat', shade_epi=True,
-                   shade_col="#A7A6BA", shade_alpha=0.2, sat_name=None, fs=13):
+                   shade_col="#A7A6BA", shade_alpha=0.2, sat_name=None, fs=13,
+                   figsize=None):
     """Create figure showing detection parameters.
 
     Parameters
@@ -554,6 +555,9 @@ def detection_plot(data_df, x_str, barrel_df, stats_df, peaks, properties,
     fs : float
         fontsize
         default 13
+    figsize : array-like
+        figure size for plt.figure
+        default None, (12, 12) used
 
     Returns
     -------
@@ -564,7 +568,10 @@ def detection_plot(data_df, x_str, barrel_df, stats_df, peaks, properties,
     """
 
     # establish figure
-    fig = plt.figure(figsize=(12, 12))
+    if figsize is None:
+        fig = plt.figure(figsize=(12, 12))
+    else:
+        fig = plt.figure(figsize=figsize)
     ax_list = []
     gs = gridspec.GridSpec(nrows=4, ncols=2, wspace=0.1, hspace=0.4,
                            width_ratios=[1, 0.05])
@@ -595,7 +602,7 @@ def detection_plot(data_df, x_str, barrel_df, stats_df, peaks, properties,
             zorder=1)
 
     plotL1.adjust_axes_time(
-        xval, ax, xval, xlab=xlab, ylab='$dN_{WDR}$',
+        xval, ax, xval, xlab=None, ylab='$dN_{WDR}$',
         time_bool=time_bool, leg=False, fs=fs, x_on=True, sci_y=False,
         minor_ticks=True, xgrid=True, maj_num=11)
 
@@ -616,7 +623,7 @@ def detection_plot(data_df, x_str, barrel_df, stats_df, peaks, properties,
             linestyle='-.')
 
     plotL1.adjust_axes_time(
-        xval, ax, xval, xlab=xlab, ylab=f'Density {n_unit}',
+        xval, ax, xval, xlab=None, ylab=f'Density {n_unit}',
         time_bool=time_bool, leg=False, fs=fs, x_on=True, sci_y=True,
         minor_ticks=True, xgrid=True)
 
@@ -642,7 +649,7 @@ def detection_plot(data_df, x_str, barrel_df, stats_df, peaks, properties,
     ax_list.append(ax)
     lsdd_ax(ax, data_df, x_str, barrel_df, stats_df, peaks, properties,
             flag_mark=flag_mark, xtype=xtype, leg_ax=lax, xlim=None,
-            xlab=xlab, leg_loc='center_left')
+            xlab=xlab, leg_loc='center left')
 
     # add shading
     if shade_epi:

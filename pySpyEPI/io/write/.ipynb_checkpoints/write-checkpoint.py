@@ -1,4 +1,5 @@
 """Write monthly files.
+
 Updated 25 February 2026
 alanahco
 
@@ -110,6 +111,7 @@ def write_stats(stat_data, stime, obs, file_dir, filetype, sat,
 
 def build_figname(stime, pass_id, fig_dir, obs, sat):
     """Build figure name.
+
     Parameters
     ----------
     stime : datetime
@@ -136,6 +138,7 @@ def build_figname(stime, pass_id, fig_dir, obs, sat):
 def write_fig(stime, fig, pass_id, obs, sat, fig_dir, date_dir=None,
               figname=None):
     """Write figure png files.
+
     Parameters
     ----------
     stime : datetime

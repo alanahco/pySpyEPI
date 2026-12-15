@@ -1,4 +1,5 @@
-"""Barrel Rolling utility functions
+"""Barrel Rolling utility functions.
+
 Created 19 February 2026
 alanahco
 List Functions
@@ -342,6 +343,7 @@ def test_peaks(ne, peaks, properties, barrel_up, freq=1, nflag_mask=None,
 
 def no_doubbubs(peaks, properties):
     """Return array of 0s and 1s where 1 indicates nested bubble.
+
     Parameters
     ----------
     peaks, properties : array-like

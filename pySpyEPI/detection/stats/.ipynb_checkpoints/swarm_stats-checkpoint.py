@@ -1,4 +1,5 @@
 """Save EPI info Swarm data.
+
 Created 19 February 2026
 alanahco
 List Functions
@@ -12,7 +13,8 @@ from pySpyEPI.utils import calc
 
 
 def IRR_stats(IRR_data, stats_df):
-    """Stats from IRR files for detections.
+    """Get stats from IRR files for detections.
+
     Parameters
     ----------
     IRR_data : DataFrame
@@ -116,7 +118,7 @@ def IRR_stats(IRR_data, stats_df):
 
 
 def EFI_stats(EFI_data, stats_df):
-    """Stats from EFI files for detections.
+    """Get stats from EFI files for detections.
 
     Parameters
     ----------
@@ -285,7 +287,7 @@ def EFI_stats(EFI_data, stats_df):
 
 
 def MAG_stats(MAG_dic, stats_df, pass_id):
-    """Stats from MAG files for detections.
+    """Get stats from MAG files for detections.
 
     Parameters
     ----------

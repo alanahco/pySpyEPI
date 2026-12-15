@@ -1,4 +1,5 @@
 """Save Solar Wind stats for each day.
+
 Updated on 27 February 2026
 alanahco
 
@@ -8,8 +9,9 @@ swind_day
 swind_epi
 """
 import pandas as pd
-from pySpyEPI.barrel import barrel_utils as bar_uts
-from pySpyEPI.depi_io.load import omni_load
+
+from pySpyEPI.utils import barrel as bar_uts
+from pySpyEPI.io.load import omni_load
 
 
 def swind_year(day_st, day_ed, param='SYM_H', mval=-30, below=True,
@@ -18,7 +20,6 @@ def swind_year(day_st, day_ed, param='SYM_H', mval=-30, below=True,
 
     Parameters
     ----------
-
     day_st : datetime
         start of period
     day_ed : datetime

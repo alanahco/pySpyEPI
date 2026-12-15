@@ -1,5 +1,5 @@
+"""GOLD plotting Functions.
 
-"""GOLD plotting Functions
 alanahco
 Created 14 April 2026
 
@@ -24,7 +24,7 @@ def gold_ax(axg, Gdc1, heat_param, vmin, vmax, cax=None,
             pan='both', side='left', t_color='k', t_loc='inside',
             lon_type='lon', lat_type='mlat', facecolor=None,
             tformat='%d %b %H:%M UT', fs=12, cax_loc='right'):
-    """ Plot GOLD axis panel
+    """Plot GOLD axis panel.
 
     Parameters
     ----------

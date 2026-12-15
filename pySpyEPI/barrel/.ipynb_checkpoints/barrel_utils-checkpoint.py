@@ -1,4 +1,5 @@
-"""Barrel Rolling utility functions
+"""Barrel Rolling utility functions.
+
 Created 19 February 2026
 Updated 29 June 2026
 alanahco
