@@ -72,6 +72,7 @@ Summary of all changes made since the first release
 * REL: Update Version Number
 * BUG: Fixed ValuError from numpy upgrade
 * DOC: Update .gitignore
+* MAINT: Removed ipynb_checkpoint files
 
 0.0.1 (2026-08-07)
 ------------------
