@@ -435,6 +435,7 @@ def get_barrel_info(x_sec, ne, barrel_start=8, det_filt=5, width=3,
 
     # Interpolate nans
     nans = np.isnan(ne)
+    ne = ne.copy()
     ne[nans] = np.interp(np.flatnonzero(nans), np.flatnonzero(~nans),
                          ne[~nans])
 

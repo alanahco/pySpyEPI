@@ -83,6 +83,10 @@ def flag_markers(ax, peaks, properties, stats_df, barrel_df,
     epi_fl = stats_df['epi_flag'].values
     mlat_fl = stats_df['mlat_flag'].values
 
+    # make writeable
+    epi_fl = epi_fl.copy()
+    mlat_fl = mlat_fl.copy()
+
     ml_bad = (mlat_fl >= 4) & (mlat_fl != 5.1) & (mlat_fl != 4.1)
     epi_fl[(epi_fl == 1) & (ml_bad)] = -20
 
@@ -747,6 +751,10 @@ def lsdd_ax(ax, data_df, x_str, barrel_df, stats_df, peaks, properties,
 
         epi_fl = stats_df['epi_flag'].values
         mlat_fl = stats_df['mlat_flag'].values
+
+        # Make writeable
+        epi_fl = epi_fl.copy()
+        mlat_fl = mlat_fl.copy()
 
         ml_bad = (mlat_fl >= 4) & (mlat_fl != 5.1) & (mlat_fl != 4.1)
         epi_fl[(epi_fl == 1) & (ml_bad)] = -20
