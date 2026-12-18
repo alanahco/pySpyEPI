@@ -70,6 +70,8 @@ Summary of all changes made since the first release
 * BUG: optional dependency code for eapexpy
 * ENH: Added citation.cff file
 * REL: Update Version Number
+* BUG: Fixed ValuError from numpy upgrade
+* DOC: Update .gitignore
 
 0.0.1 (2026-08-07)
 ------------------
